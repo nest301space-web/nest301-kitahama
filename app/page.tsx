@@ -9,6 +9,8 @@ import { CancelPolicyChart } from "@/components/CancelPolicyChart";
 import { faqSchema, graph, venueSchema, websiteSchema } from "@/lib/schema";
 import {
   ACCESS,
+  ACCESS_IMAGES,
+  NEARBY_FOOD,
   ADDRESS,
   BOOKING_URL,
   EQUIPMENT_FREE,
@@ -85,12 +87,20 @@ export default function HomePage() {
                   写真をもっと見る
                 </Link>
               </div>
-              <p className="mt-5 text-sm">
-                <Link href="/coupon" className="font-bold text-moss underline underline-offset-4">
-                  {COUPON.rate}%オフクーポンはこちら
-                </Link>
-                <span className="ml-2 text-xs text-wood">※{COUPON.validUntilLabel}まで</span>
-              </p>
+              <Link
+                href="/coupon"
+                className="group mt-5 flex items-center gap-4 rounded-2xl border-2 border-dashed border-wood bg-wood-light/70 px-5 py-3.5 transition hover:bg-wood-light"
+              >
+                <span className="flex size-12 shrink-0 flex-col items-center justify-center rounded-full bg-wood text-white">
+                  <span className="text-lg leading-none font-bold">{COUPON.rate}%</span>
+                  <span className="text-[0.6rem] leading-none font-bold">OFF</span>
+                </span>
+                <span className="flex-1">
+                  <span className="block font-bold text-ink">{COUPON.rate}%オフクーポン配布中！</span>
+                  <span className="block text-xs text-ink-soft">直前割・早割と併用OK ／ {COUPON.validUntilLabel}まで</span>
+                </span>
+                <span className="shrink-0 text-sm font-bold text-wood group-hover:underline">コードを見る →</span>
+              </Link>
             </div>
             <dl className="grid grid-cols-2 gap-3">
               {keyFacts.map((f) => (
@@ -401,7 +411,7 @@ export default function HomePage() {
         tone="cream"
         eyebrow="Access"
         title="アクセス"
-        lead="北浜駅（大阪メトロ堺筋線）から徒歩5分、天満橋駅から徒歩6〜7分です。ライフ天神橋店の道路を挟んだ向かい、茶色いビルの3階にあります。"
+        lead="大阪の歴史あるオフィス街、北浜。大阪メトロ堺筋線 北浜駅4番出口から徒歩5分、谷町線 天満橋駅4番出口から徒歩6分です。大型スーパー「ライフ」の正面にあります。"
       >
         <div className="grid gap-8 lg:grid-cols-2">
           <div>
@@ -417,6 +427,7 @@ export default function HomePage() {
                   <tr key={`${a.station}-${a.line}`}>
                     <th scope="row" className="!w-auto">
                       {a.station}
+                      {a.exit && <span className="ml-1 text-xs font-normal">（{a.exit}）</span>}
                       <span className="block text-xs font-normal">{a.line}</span>
                     </th>
                     <td className="font-bold whitespace-nowrap">{a.minutes}分</td>
@@ -428,7 +439,7 @@ export default function HomePage() {
               <div>
                 <dt className="font-bold">住所</dt>
                 <dd className="mt-1 text-ink-soft">
-                  {ADDRESS.full} {ADDRESS.floor}
+                  〒{ADDRESS.postalCode} {ADDRESS.full} {ADDRESS.building}
                 </dd>
               </div>
               <div>
@@ -449,12 +460,49 @@ export default function HomePage() {
           </div>
           <iframe
             title="NEST301 北浜の地図"
-            src={`https://www.google.com/maps?q=${encodeURIComponent(ADDRESS.full)}&output=embed`}
+            src={`https://www.google.com/maps?q=${ADDRESS.geo.lat},${ADDRESS.geo.lng}&z=17&output=embed`}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             className="aspect-[4/3] w-full rounded-2xl border border-line bg-white"
           />
         </div>
+
+        {/* 徒歩ルートの画像 */}
+        <div className="mt-10 grid items-start gap-6 lg:grid-cols-2">
+          {ACCESS_IMAGES.map((img) => (
+            <figure key={img.src} className="overflow-hidden rounded-2xl border border-line bg-white">
+              <figcaption className="px-5 pt-4 font-bold">{img.title}</figcaption>
+              <a href={img.src} target="_blank" rel="noopener" className="block p-3">
+                <Image src={img.src} alt={img.alt} width={img.width} height={img.height} sizes="(min-width: 1024px) 480px, 100vw" className="h-auto w-full rounded-lg" />
+              </a>
+            </figure>
+          ))}
+        </div>
+
+        {/* 近隣の飲食店 */}
+        <h3 className="mt-12 font-bold">周辺のお店</h3>
+        <p className="mt-2 text-sm text-ink-soft">大型スーパー「ライフ」正面。美味しくておしゃれな飲食店も充実しています。</p>
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {NEARBY_FOOD.map((f) => (
+            <li key={f.name}>
+              <a
+                href={f.url}
+                target="_blank"
+                rel="noopener"
+                className="flex h-full items-center justify-between gap-3 rounded-xl border border-line bg-white px-4 py-3 transition hover:border-moss"
+              >
+                <span>
+                  <span className="block text-sm font-bold">{f.name}</span>
+                  <span className="block text-xs text-ink-soft">
+                    {f.genre}
+                    {f.note && `・${f.note}`}
+                  </span>
+                </span>
+                <span className="shrink-0 text-xs font-bold text-moss">地図 →</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </Section>
 
       {/* FAQ */}

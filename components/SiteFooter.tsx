@@ -9,7 +9,7 @@ export function SiteFooter() {
         <div>
           <p className="font-display text-2xl font-semibold text-white">{SITE.name}</p>
           <p className="mt-3 text-sm leading-relaxed">
-            {ADDRESS.full}
+            〒{ADDRESS.postalCode} {ADDRESS.full} {ADDRESS.building}
             <br />
             {ADDRESS.landmark}
           </p>

@@ -27,9 +27,13 @@ export const SITE = {
 export const ADDRESS = {
   postalRegion: "大阪府",
   locality: "大阪市中央区",
+  postalCode: "540-0039",
   street: "東高麗橋2-1",
   full: "大阪府大阪市中央区東高麗橋2-1",
+  building: "ルート中之島ビル 301号室",
   floor: "3階",
+  /** 旧公式サイトの地図埋め込みの座標 */
+  geo: { lat: 34.689055, lng: 135.511449 },
   landmark: "ライフ天神橋店の道路を挟んだ向かい・茶色いビルの3階（松屋町筋沿い）",
   mapQuery: "NEST301",
   mapUrl: "https://www.google.com/maps/search/?api=1&query=NEST301",
@@ -37,11 +41,28 @@ export const ADDRESS = {
 } as const;
 
 export const ACCESS = [
-  { station: "北浜駅", line: "大阪メトロ堺筋線", minutes: 5 },
-  { station: "天満橋駅", line: "大阪メトロ谷町線", minutes: 6 },
-  { station: "天満橋駅", line: "京阪本線", minutes: 7 },
-  { station: "淀屋橋駅", line: "大阪メトロ御堂筋線", minutes: 13 },
-  { station: "大阪天満宮駅", line: "JR東西線", minutes: 13 },
+  { station: "北浜駅", line: "大阪メトロ堺筋線", exit: "4番出口", minutes: 5 },
+  { station: "天満橋駅", line: "大阪メトロ谷町線", exit: "4番出口", minutes: 6 },
+  { station: "天満橋駅", line: "京阪本線", exit: "", minutes: 7 },
+  { station: "淀屋橋駅", line: "大阪メトロ御堂筋線", exit: "", minutes: 13 },
+  { station: "大阪天満宮駅", line: "JR東西線", exit: "", minutes: 13 },
+] as const;
+
+/** 近隣の飲食店（旧公式サイトのアクセスページより。閉店した店舗は掲載しない） */
+export const NEARBY_FOOD = [
+  { name: "CURRY＆NICE カトゥール", genre: "カレー", note: "同じビルの2階", url: "https://maps.app.goo.gl/MWor6KwtBqNqydXu8" },
+  { name: "SUNNICO BURGER", genre: "ハンバーガー", note: "同じビルの1階", url: "https://maps.app.goo.gl/BaQnUnZr9N9Jz7xGA" },
+  { name: "Tsurumaru Udon Koraibashi", genre: "うどん", note: "同じビルの1階", url: "https://maps.app.goo.gl/u9cESpLKD7uuu67L7" },
+  { name: "Dan", genre: "コーヒー", note: "", url: "https://maps.app.goo.gl/V1Sf6cbk29CV2VLL9" },
+  { name: "スタンドプチ", genre: "サンドイッチ", note: "", url: "https://maps.app.goo.gl/55RiZwShGMhNwixv7" },
+  { name: "Manpuku Bakery", genre: "ベーカリー", note: "", url: "https://maps.app.goo.gl/Rg9CmZBLRnA2CR9HA" },
+  { name: "Gokan Kitahama honkan", genre: "洋菓子", note: "", url: "https://maps.app.goo.gl/tZM2dweTZ1WaSPdw9" },
+] as const;
+
+/** アクセス案内の画像（旧公式サイトより） */
+export const ACCESS_IMAGES = [
+  { src: "/images/access/route-stations.png", width: 1026, height: 566, title: "各駅からの徒歩ルートと所要時間", alt: "NEST301までの各駅からの徒歩ルートと所要時間を示した地図" },
+  { src: "/images/access/route-kitahama.png", width: 1322, height: 934, title: "大阪メトロ 堺筋線 北浜駅からのルート", alt: "大阪メトロ堺筋線 北浜駅からNEST301までの道順" },
 ] as const;
 
 export const RATING = {
