@@ -4,10 +4,10 @@ import Link from "next/link";
 import { BookingButton, Container, JsonLd, TableWrap } from "@/components/ui";
 import { EQUIPMENT_SHOWCASE } from "@/lib/photos";
 import { breadcrumbSchema, graph } from "@/lib/schema";
-import { EQUIPMENT_FREE, NETWORK, OPTIONS_PAID, SITE, SITE_URL, yen } from "@/lib/site";
+import { EQUIPMENT_DETAIL, EQUIPMENT_EXTRA, NETWORK, OPTIONS_PAID, SITE, SITE_URL, yen } from "@/lib/site";
 
 const title = "設備・備品（モニター4台・電動昇降デスク・撮影機材）";
-const description = `${SITE.name}の設備・備品一覧。高解像度モニター4台、電動昇降デスク、ホワイトボード2台、ビデオライト・三脚などを無料で利用可能。Wi-Fi実測約150Mbps、有線LAN実測約300〜900Mbps。プロジェクターとスクリーンは有料オプション。`;
+const description = `${SITE.name}の設備・備品一覧。モニター4台（43インチほか）、電動昇降デスク、ホワイトボード、リングライト・ミニ三脚などを無料で利用可能。Wi-Fi実測約150Mbps、有線LAN実測約300〜900Mbps。プロジェクターとスクリーンは有料オプション。`;
 
 export const metadata: Metadata = {
   title,
@@ -48,13 +48,13 @@ export default function EquipmentPage() {
         </nav>
         <h1 className="mt-4 font-display text-3xl font-semibold sm:text-4xl">設備・備品</h1>
         <p className="mt-4 max-w-3xl font-medium">
-          高解像度モニター4台、電動昇降デスク、ホワイトボード、撮影用のビデオライト・三脚まで無料でお使いいただけます。プロジェクターとスクリーンは有料オプションです。
+          モニター4台（43インチほか）、電動昇降デスク、ホワイトボード、撮影用のリングライト・ミニ三脚まで無料でお使いいただけます。プロジェクターとスクリーンは有料オプションです。
         </p>
 
         <nav aria-label="目次" className="mt-6 flex flex-wrap gap-2 text-sm">
           {[
             ["#photos", "主な設備（写真）"],
-            ["#free", "無料設備の一覧"],
+            ["#free", "備品リスト"],
             ["#options", "有料オプション"],
             ["#network", "ネット環境"],
           ].map(([href, label]) => (
@@ -87,22 +87,54 @@ export default function EquipmentPage() {
           ))}
         </ul>
 
-        <H2 id="free">無料設備の一覧</H2>
-        <p className="mt-3 text-sm text-ink-soft">以下はすべて追加料金なしでご利用いただけます。</p>
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
-          {EQUIPMENT_FREE.map((g) => (
-            <div key={g.group} className="rounded-2xl border border-line bg-white p-6">
-              <h3 className="font-bold">{g.group}</h3>
-              <ul className="mt-3 grid gap-1.5 text-sm text-ink-soft">
-                {g.items.map((it) => (
-                  <li key={it} className="flex gap-2">
-                    <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-moss" />
-                    {it}
-                  </li>
-                ))}
-              </ul>
+        <H2 id="free">備品リスト（無料）</H2>
+        <p className="mt-3 text-sm text-ink-soft">
+          以下はすべて追加料金なしでご利用いただけます。移動「○」の備品は、退室時に元の場所へ戻してください。
+        </p>
+        <div className="mt-6 space-y-6">
+          {EQUIPMENT_DETAIL.map((g) => (
+            <div key={g.group}>
+              <h3 className="mb-2 font-bold">{g.group}</h3>
+              <div className="overflow-x-auto rounded-2xl border border-line bg-white">
+                <table className="data-table table-fixed">
+                  <caption className="sr-only">{g.group}の備品と置き場所</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">備品</th>
+                      <th scope="col" className="w-[36%]">置き場所</th>
+                      <th scope="col" className="w-16 text-center sm:w-20">移動</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {g.items.map((it) => (
+                      <tr key={it.name}>
+                        <td className="font-medium">{it.name}</td>
+                        <td className="text-ink-soft">{it.place}</td>
+                        <td className="text-center">
+                          {it.movable === null ? "－" : it.movable ? <span aria-label="移動可">○</span> : <span className="text-ink-soft">不可</span>}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
           ))}
+          <div className="grid gap-4 md:grid-cols-2">
+            {EQUIPMENT_EXTRA.map((g) => (
+              <div key={g.group} className="rounded-2xl border border-line bg-white p-6">
+                <h3 className="font-bold">{g.group}</h3>
+                <ul className="mt-3 grid gap-1.5 text-sm text-ink-soft">
+                  {g.items.map((it) => (
+                    <li key={it} className="flex gap-2">
+                      <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-moss" />
+                      {it}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
 
         <H2 id="options">有料オプション</H2>

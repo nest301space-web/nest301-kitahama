@@ -1,10 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ADDRESS, BOOKING_URL, RATING, SITE } from "@/lib/site";
+import { ADDRESS, BOOKING_URL, CONTACT, RATING, SITE } from "@/lib/site";
 
 export function SiteFooter() {
   return (
     <footer className="border-t border-line bg-ink text-white/85">
-      <div className="mx-auto grid max-w-5xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.4fr_1fr]">
+      <div className="mx-auto grid max-w-5xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.3fr_1fr_0.9fr]">
         <div>
           <p className="font-display text-2xl font-semibold text-white">{SITE.name}</p>
           <p className="mt-3 text-sm leading-relaxed">
@@ -14,8 +15,32 @@ export function SiteFooter() {
           </p>
           <p className="mt-3 text-sm">北浜駅（大阪メトロ堺筋線）徒歩5分</p>
           <p className="mt-3 text-xs text-white/60">
-            平均総合評価 {RATING.value} / {RATING.best}（{RATING.count}件・{RATING.source}実績）／{RATING.badges.join("／")}
+            平均総合評価 {RATING.value} / {RATING.best}／{RATING.badges.join("／")}
           </p>
+        </div>
+        <div className="text-sm">
+          <p className="font-bold text-white">お問い合わせ</p>
+          <dl className="mt-3 grid gap-2">
+            <div>
+              <dt className="inline">Mail：</dt>
+              <dd className="inline">
+                <a href={`mailto:${CONTACT.email}`} className="underline underline-offset-4 hover:text-white">
+                  {CONTACT.email}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt className="inline">公式LINE：</dt>
+              <dd className="inline">
+                <a href={CONTACT.lineUrl} target="_blank" rel="noopener" className="underline underline-offset-4 hover:text-white">
+                  {CONTACT.lineId}
+                </a>
+              </dd>
+            </div>
+          </dl>
+          <a href={CONTACT.lineUrl} target="_blank" rel="noopener" className="mt-4 inline-block rounded-lg bg-white p-2">
+            <Image src={CONTACT.lineQr} alt={`NEST301 公式LINE（${CONTACT.lineId}）の友だち追加QRコード`} width={120} height={120} className="size-28" />
+          </a>
         </div>
         <nav aria-label="フッターメニュー">
           <ul className="grid gap-2 text-sm">

@@ -137,29 +137,118 @@ export const PRICING = {
   cancellationBase: "ご利用日初日の開始時間",
 } as const;
 
+/**
+ * 備品リスト（詳細）。movable: true＝移動可（退室時に元の場所へ戻す）／false＝移動不可／null＝該当なし
+ * 出典：オーナー提供の備品リスト
+ */
+export type EquipmentItem = { name: string; place: string; movable: boolean | null };
+export const EQUIPMENT_DETAIL: { group: string; items: EquipmentItem[] }[] = [
+  {
+    group: "オフィス家具",
+    items: [
+      { name: "電動昇降式ワークテーブル（140×60）", place: "東側", movable: false },
+      { name: "ワークチェア（キャスター付き）1脚", place: "東側", movable: true },
+      { name: "ミーティングテーブル（210×100）", place: "中央", movable: true },
+      { name: "ミーティングチェア（キャスター無し）8脚", place: "中央", movable: true },
+      { name: "ホワイトボード（2台）", place: "西側 or 南側壁際", movable: true },
+      { name: "ハンガーラック", place: "西側壁際", movable: true },
+    ],
+  },
+  {
+    group: "ディスプレイ",
+    items: [
+      { name: "43インチ（キャスター付き）Hisense", place: "南側壁際", movable: true },
+      { name: "27インチ（ワークデスク専用・2K解像度）LG", place: "東側デスク上", movable: false },
+      { name: "24インチ（フルHD解像度）BenQ", place: "西側壁際", movable: true },
+      { name: "24インチ（2K解像度）LG", place: "東側デスク横", movable: true },
+    ],
+  },
+  {
+    group: "ケーブル・電源",
+    items: [
+      { name: "HDMIケーブル", place: "各モニターに接続済み", movable: false },
+      { name: "RGBケーブル", place: "43インチモニターに接続済み", movable: false },
+      { name: "Lightning－HDMIモニター接続ケーブル（Apple純正）", place: "右上ロッカー内", movable: true },
+      { name: "USB Type-C－HDMIモニター接続ケーブル", place: "右上ロッカー内", movable: true },
+      { name: "スマホ充電器（iPhone・Android）", place: "右上ロッカー内", movable: true },
+      { name: "電源タップ（×3）", place: "各デスク上・南側壁際", movable: false },
+    ],
+  },
+  {
+    group: "通信",
+    items: [
+      { name: "OCNフレッツ光コラボ 有線LAN", place: "東側デスク横", movable: false },
+      { name: "OCNフレッツ光コラボ Wi-Fi 6", place: "全域", movable: null },
+    ],
+  },
+  {
+    group: "エンタメ",
+    items: [
+      { name: "YouTube（43インチモニター内）", place: "南側壁際", movable: null },
+      { name: "Alexa（Amazon Echo Show 5）", place: "東側デスク上", movable: false },
+      { name: "DVD/ブルーレイプレイヤー", place: "43インチモニターに接続済み", movable: false },
+    ],
+  },
+  {
+    group: "撮影",
+    items: [
+      { name: "リングライト", place: "右下ロッカー下段", movable: true },
+      { name: "ミニ三脚（スマホ用・一眼レフ用 各1）", place: "右上ロッカー上段", movable: true },
+    ],
+  },
+  {
+    group: "清掃・除菌対策",
+    items: [
+      { name: "アルコール（手指消毒用）", place: "テーブル上", movable: true },
+      { name: "ウェットティッシュ", place: "右上ロッカー下段", movable: true },
+      { name: "ティッシュ", place: "右上ロッカー上段", movable: true },
+      { name: "空気清浄機", place: "西側壁際", movable: true },
+      { name: "アクリルパーティション（×2）", place: "右上ロッカー上段", movable: true },
+    ],
+  },
+  {
+    group: "アート",
+    items: [
+      { name: "静寂（by Yoheyy）※レプリカ", place: "南側壁面", movable: false },
+      { name: "空（by Yoheyy）※レプリカ", place: "東側デスク左床面", movable: false },
+    ],
+  },
+];
+
+/** 備品リスト以外の無料設備 */
+export const EQUIPMENT_EXTRA: { group: string; items: string[] }[] = [
+  {
+    group: "その他の備品・設備",
+    items: ["大型ミラー（1枚）", "Bluetoothスピーカー", "事務用備品", "ひざ掛け（ブランケット）", "除菌スプレー", "エアコン", "防犯カメラ", "エレベーター"],
+  },
+  {
+    group: "共用設備",
+    items: ["男女別トイレ（同じ3階・ウォシュレット付・女性用前室あり）", "24時間無料ゴミ捨て場（1階北側入口コンテナ）"],
+  },
+];
+
+/** トップページ・構造化データ用の要約（無料設備） */
 export const EQUIPMENT_FREE: { group: string; items: string[] }[] = [
   {
     group: "ワーク・会議",
     items: [
-      "電動昇降式ワークデスク",
-      "大型テーブル（計2台）",
+      "電動昇降式ワークテーブル（140×60）",
+      "ミーティングテーブル（210×100）",
       "椅子（9脚）",
-      "高解像度モニター（4台）",
-      "HDMIケーブル（4本）",
-      "RGBケーブル",
-      "延長コード",
-      "電源・コンセント（10口）",
+      "モニター4台（43・27・24・24インチ）",
       "ホワイトボード（2台）",
+      "各種接続ケーブル・電源タップ",
+      "ハンガーラック",
       "事務用備品",
     ],
   },
   {
     group: "撮影・上映",
-    items: ["ビデオライト", "三脚（2本）", "姿見鏡（1枚）", "スピーカー・アンプ", "Echo Show 5", "DVD/Blu-rayプレイヤー", "アクリルパーティション（2個）"],
+    items: ["リングライト", "ミニ三脚（2本）", "大型ミラー（1枚）", "Bluetoothスピーカー", "Echo Show 5", "DVD/ブルーレイプレイヤー", "YouTube（43インチモニター内）"],
   },
   {
     group: "快適・安心",
-    items: ["エアコン", "空気清浄機", "除菌スプレー", "ひざ掛け（ブランケット）", "防犯カメラ", "エレベーター"],
+    items: ["エアコン", "空気清浄機", "アルコール・除菌スプレー", "ひざ掛け（ブランケット）", "アクリルパーティション（2個）", "防犯カメラ", "エレベーター"],
   },
   {
     group: "共用設備",
@@ -175,7 +264,7 @@ export const OPTIONS_PAID = [
 export const NETWORK = {
   provider: "OCNフレッツ光コラボ（2.4GHz / 5GHz）",
   rows: [
-    { type: "Wi-Fi", speed: "実測 約150Mbps", note: "最大16台接続ルーター（同時10台程度まで快適）" },
+    { type: "Wi-Fi 6", speed: "実測 約150Mbps", note: "最大16台接続ルーター（同時10台程度まで快適）" },
     { type: "有線LAN", speed: "実測 約300〜900Mbps", note: "青色ケーブル（東側デスク右脇・約3m）" },
   ],
 } as const;
@@ -191,6 +280,7 @@ export const RULES = {
   ],
   notes: [
     "入室は現地のキーボックスを使います。詳細は予約確定後にご案内します。",
+    "移動できる備品は、退室時に元の場所へ戻してください（備品ごとの可否は設備ページをご覧ください）。",
     "連日ご利用の場合、お荷物を置いたままにできます。",
     "飲食物の持ち込みは可能です。",
     "土足のままご入室いただけます。",
@@ -260,6 +350,14 @@ export const FAQS: Faq[] = [
     a: "インボイスに対応しています。",
   },
 ];
+
+/** お問い合わせ先（旧公式サイトより） */
+export const CONTACT = {
+  email: "nest301space@gmail.com",
+  lineId: "@134fiasv",
+  lineUrl: "https://line.me/R/ti/p/%40134fiasv",
+  lineQr: "/images/line-qr.png",
+} as const;
 
 export const NAV = [
   { href: "/gallery", label: "写真" },

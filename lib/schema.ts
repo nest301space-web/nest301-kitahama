@@ -1,4 +1,4 @@
-import { INSTABASE_URL, ACCESS, ADDRESS, BOOKING_URL, EQUIPMENT_FREE, FAQS, NETWORK, OPTIONS_PAID, PRICING, RATING, SITE, SITE_URL, SPEC } from "@/lib/site";
+import { CONTACT, INSTABASE_URL, ACCESS, ADDRESS, BOOKING_URL, EQUIPMENT_FREE, FAQS, NETWORK, OPTIONS_PAID, PRICING, RATING, SITE, SITE_URL, SPEC } from "@/lib/site";
 
 const VENUE_ID = `${SITE_URL}/#venue`;
 
@@ -28,6 +28,7 @@ export function venueSchema() {
       streetAddress: `${ADDRESS.street} ${ADDRESS.floor}`,
     },
     hasMap: ADDRESS.mapUrl,
+    email: CONTACT.email,
     maximumAttendeeCapacity: SPEC.capacityMax,
     floorSize: { "@type": "QuantitativeValue", value: SPEC.area, unitCode: "MTK", unitText: "㎡" },
     smokingAllowed: false,
@@ -81,7 +82,7 @@ export function venueSchema() {
       "@type": "ReserveAction",
       target: { "@type": "EntryPoint", urlTemplate: BOOKING_URL, actionPlatform: ["https://schema.org/DesktopWebPlatform", "https://schema.org/MobileWebPlatform"] },
     },
-    sameAs: [INSTABASE_URL],
+    sameAs: [INSTABASE_URL, CONTACT.lineUrl],
   };
 }
 

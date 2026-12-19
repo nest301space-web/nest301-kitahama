@@ -3,7 +3,8 @@
  *
  * 写真は public/images/gallery/ に置き、下の配列に追加します。
  * alt には「何が写っているか」を具体的に書いてください（SEO・アクセシビリティ）。
- * 出典：旧公式サイト（Googleサイト）とインスタベースの掲載写真（オーナー撮影）
+ * 出典：旧公式サイト（Googleサイト）とインスタベースの掲載写真（オーナー撮影）。
+ * interior-* / image-subway-* / image-gray-wall の alt は旧公式サイト「インテリア」ページのキャプション
  */
 export type PhotoCategory = "interior" | "exterior" | "image" | "equipment";
 export type Photo = {
@@ -40,6 +41,27 @@ export const PHOTOS: Photo[] = [
     category: "interior",
   },
   {
+    src: "/images/gallery/interior-natural-industrial.jpg",
+    alt: "ナチュラル＆インダストリアルスタイル",
+    width: 1920,
+    height: 1457,
+    category: "interior",
+  },
+  {
+    src: "/images/gallery/interior-standing-desk.jpg",
+    alt: "スタンディングワーク可能なワークデスク（電動昇降式）",
+    width: 1920,
+    height: 1368,
+    category: "interior",
+  },
+  {
+    src: "/images/gallery/interior-two-side-light.jpg",
+    alt: "レイアウトの変更も可能",
+    width: 1920,
+    height: 1357,
+    category: "interior",
+  },
+  {
     src: "/images/gallery/room-monitor-corner.jpg",
     alt: "大型モニターとハンガーラック、窓際のデスクがある室内の一角",
     width: 1920,
@@ -48,7 +70,7 @@ export const PHOTOS: Photo[] = [
   },
   {
     src: "/images/gallery/room-overview.jpg",
-    alt: "大型テーブルとモニター、窓際のデスクが並ぶ室内の全景",
+    alt: "木と緑のあたたかみのあるインテリア",
     width: 800,
     height: 600,
     category: "interior",
@@ -69,7 +91,7 @@ export const PHOTOS: Photo[] = [
   },
   {
     src: "/images/gallery/room-long-table.jpg",
-    alt: "窓沿いに伸びる木目の大型テーブルと椅子",
+    alt: "８名様着席可能なミーティングテーブル",
     width: 800,
     height: 600,
     category: "interior",
@@ -83,28 +105,28 @@ export const PHOTOS: Photo[] = [
   },
   {
     src: "/images/gallery/room-chairs.jpg",
-    alt: "大型テーブルを囲む椅子と、奥のホワイトボード",
+    alt: "レイアウトの変更も可能",
     width: 800,
     height: 600,
     category: "interior",
   },
   {
     src: "/images/gallery/room-two-tables.jpg",
-    alt: "窓際に並ぶ2台の大型テーブル",
+    alt: "レイアウトの変更も可能",
     width: 801,
     height: 600,
     category: "interior",
   },
   {
     src: "/images/gallery/room-window-side.jpg",
-    alt: "ブラインド付きの窓とグリーン、奥まで続く室内",
+    alt: "レイアウトの変更も可能",
     width: 800,
     height: 600,
     category: "interior",
   },
   {
     src: "/images/gallery/room-table-closeup.jpg",
-    alt: "窓の前に置かれた大型テーブルと椅子",
+    alt: "開放感のある3m超の大きな窓",
     width: 800,
     height: 600,
     category: "interior",
@@ -118,14 +140,14 @@ export const PHOTOS: Photo[] = [
   },
   {
     src: "/images/gallery/room-night-table.jpg",
-    alt: "夜の室内。大型テーブルと壁掛けモニター",
+    alt: "夜に一部ライトを落とした時の雰囲気",
     width: 800,
     height: 600,
     category: "interior",
   },
   {
     src: "/images/gallery/room-mirror.jpg",
-    alt: "姿見鏡とモニタースタンドがある室内の壁面",
+    alt: "大きめミラーは撮影時のチェックに最適",
     width: 800,
     height: 600,
     category: "interior",
@@ -181,21 +203,21 @@ export const PHOTOS: Photo[] = [
   },
   {
     src: "/images/gallery/equip-video-light.jpg",
-    alt: "スマートフォンを固定できるリング型のビデオライト",
+    alt: "スマートフォンを固定できるリングライト",
     width: 1380,
     height: 1920,
     category: "equipment",
   },
   {
     src: "/images/gallery/equip-tripods.jpg",
-    alt: "スマートフォンやカメラを固定できる三脚",
+    alt: "スマートフォンや一眼レフを固定できるミニ三脚",
     width: 1920,
     height: 1394,
     category: "equipment",
   },
   {
     src: "/images/gallery/equip-mirror.jpg",
-    alt: "全身が映る姿見鏡",
+    alt: "全身が映る大型ミラー",
     width: 1380,
     height: 1920,
     category: "equipment",
@@ -230,7 +252,7 @@ export const PHOTOS: Photo[] = [
   },
   {
     src: "/images/gallery/equip-cables.jpg",
-    alt: "HDMIケーブルなどの接続ケーブル類",
+    alt: "HDMIケーブルや変換ケーブル、スマホ充電器などの接続ケーブル類",
     width: 1364,
     height: 994,
     category: "equipment",
@@ -258,7 +280,7 @@ export const PHOTOS: Photo[] = [
   },
   {
     src: "/images/gallery/screen-projector-table.jpg",
-    alt: "テーブル上のプロジェクターとスクリーンへの投影",
+    alt: "プロジェクターの大画面でプレゼンはもちろん、上映会なども",
     width: 800,
     height: 600,
     category: "equipment",
@@ -286,7 +308,7 @@ export const PHOTOS: Photo[] = [
   },
   {
     src: "/images/gallery/detail-dried-flowers.jpg",
-    alt: "壁に吊るしたドライフラワー",
+    alt: "グレーウォールに飾られたアートフラワー",
     width: 1280,
     height: 1258,
     category: "image",
@@ -296,6 +318,27 @@ export const PHOTOS: Photo[] = [
     alt: "室内に置かれた観葉植物",
     width: 1537,
     height: 1510,
+    category: "image",
+  },
+  {
+    src: "/images/gallery/image-subway-tile-1.jpg",
+    alt: "ポートレート撮影にも適したサブウェイタイルウォール①",
+    width: 1280,
+    height: 1708,
+    category: "image",
+  },
+  {
+    src: "/images/gallery/image-subway-tile-2.jpg",
+    alt: "ポートレート撮影にも適したサブウェイタイルウォール②",
+    width: 1080,
+    height: 1441,
+    category: "image",
+  },
+  {
+    src: "/images/gallery/image-gray-wall.jpg",
+    alt: "ポートレート撮影にも適したグレーウォール",
+    width: 1280,
+    height: 1707,
     category: "image",
   },
   {
@@ -371,32 +414,32 @@ export const EQUIPMENT_SHOWCASE: {
   photo: Photo;
 }[] = [
   {
-    name: "電動昇降式ワークデスク",
-    note: "立ったままでも座っても作業できる高さ調整式のデスクです。",
+    name: "電動昇降式ワークテーブル（140×60）",
+    note: "立ったままでも座っても作業できる高さ調整式のデスクです。27インチモニター（LG・2K）付き。",
     photo: bySrc("work-standing-desk"),
   },
   {
-    name: "高解像度モニター（4台）",
-    note: "ノートパソコンにつないで、資料の表示やデュアルディスプレイに使えます。",
+    name: "モニター（4台）",
+    note: "43インチ（Hisense・キャスター付き）、27インチ（LG・2K）、24インチ（BenQ・フルHD／LG・2K）の4台。資料の表示やデュアルディスプレイに。",
     photo: bySrc("equip-monitors"),
   },
   {
     name: "ホワイトボード（2台）",
-    note: "キャスター付きで、会議や講座で使えます。",
+    note: "会議や講座の板書に使えます。",
     photo: bySrc("equip-whiteboard-monitor"),
   },
   {
-    name: "ビデオライト",
+    name: "リングライト",
     note: "スマートフォンを固定して撮影・配信ができます。",
     photo: bySrc("equip-video-light"),
   },
   {
-    name: "三脚（2本）",
-    note: "スマートフォンやカメラの固定に使えます。",
+    name: "ミニ三脚（2本）",
+    note: "スマホ用と一眼レフ用が各1本。",
     photo: bySrc("equip-tripods"),
   },
   {
-    name: "姿見鏡（1枚）",
+    name: "大型ミラー（1枚）",
     note: "撮影前の身だしなみの確認やレッスンに。",
     photo: bySrc("equip-mirror"),
   },
@@ -406,7 +449,7 @@ export const EQUIPMENT_SHOWCASE: {
     photo: bySrc("equip-echo-show"),
   },
   {
-    name: "スピーカー・アンプ",
+    name: "Bluetoothスピーカー",
     note: "上映会やBGMに使えます。",
     photo: bySrc("equip-speaker"),
   },
@@ -421,8 +464,8 @@ export const EQUIPMENT_SHOWCASE: {
     photo: bySrc("equip-blankets"),
   },
   {
-    name: "HDMIケーブル（4本）",
-    note: "モニターとパソコンの接続に。接続済みのケーブルは抜き差ししないでください。",
+    name: "各種接続ケーブル",
+    note: "HDMI・RGBのほか、Lightning／USB Type-C－HDMI接続ケーブル、スマホ充電器もご用意しています。",
     photo: bySrc("equip-cables"),
   },
   {

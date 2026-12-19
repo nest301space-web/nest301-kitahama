@@ -1,4 +1,4 @@
-import { COUPON, UPNOW_URL, ACCESS, ADDRESS, BOOKING_URL, EQUIPMENT_FREE, FAQS, NETWORK, OPTIONS_PAID, PRICING, RATING, RULES, SITE, SITE_URL, SPEC, USES, yen } from "@/lib/site";
+import { CONTACT, COUPON, UPNOW_URL, ACCESS, ADDRESS, BOOKING_URL, EQUIPMENT_FREE, FAQS, NETWORK, OPTIONS_PAID, PRICING, RATING, RULES, SITE, SITE_URL, SPEC, USES, yen } from "@/lib/site";
 
 /** AIアシスタント向けの要約（/llms.txt）。マスターデータから自動生成 */
 export function GET() {
@@ -13,6 +13,7 @@ export function GET() {
     `- 評価: 平均総合評価 ${RATING.value} / ${RATING.best}（${RATING.count}件・${RATING.source}実績）、${RATING.badges.join("、")}`,
     `- 項目別評価: ${RATING.breakdown.map((b) => `${b.label} ${b.value}`).join("、")}`,
     `- 予約: ${BOOKING_URL}`,
+    `- お問い合わせ: メール ${CONTACT.email} ／ 公式LINE ${CONTACT.lineId}（${CONTACT.lineUrl}）`,
     "",
     "## アクセス（駅からの徒歩分数）",
     ...ACCESS.map((a) => `- ${a.station}（${a.line}）: 徒歩${a.minutes}分`),

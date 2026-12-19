@@ -219,7 +219,7 @@ export default function HomePage() {
         id="equipment"
         eyebrow="Equipment"
         title="無料設備・有料オプション"
-        lead="モニター4台や電動昇降デスク、撮影用のビデオライト・三脚まで無料です。プロジェクターとスクリーンは有料オプションです。"
+        lead="モニター4台や電動昇降デスク、撮影用のリングライト・ミニ三脚まで無料です。プロジェクターとスクリーンは有料オプションです。"
       >
         <div className="grid gap-4 md:grid-cols-2">
           {EQUIPMENT_FREE.map((g) => (
@@ -458,7 +458,7 @@ export default function HomePage() {
       </Section>
 
       {/* FAQ */}
-      <Section id="faq" eyebrow="FAQ" title="よくある質問" lead="ビルの外観、冬の寒さ、外の音など、ご予約前によくいただく質問にお答えします。">
+      <Section id="faq" eyebrow="FAQ" title="よくある質問" lead="トイレやインターネット速度など、ご予約前によくいただく質問にお答えします。">
         <div className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white">
           {FAQS.map((f) => (
             <details key={f.q} className="faq group">
