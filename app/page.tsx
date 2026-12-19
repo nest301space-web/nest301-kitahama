@@ -79,7 +79,7 @@ export default function HomePage() {
                 北浜駅徒歩5分、1〜9名で貸切できるレンタルスペース。モニター4台・高速光回線・電動昇降デスクを無料でお使いいただけます。
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <BookingButton />
+                <BookingButton gaLabel="hero" />
                 <Link
                   href="/gallery"
                   className="inline-flex items-center justify-center rounded-full border border-ink/20 bg-white/60 px-7 py-3.5 text-[0.95rem] font-bold transition hover:border-moss hover:text-moss"
@@ -89,6 +89,8 @@ export default function HomePage() {
               </div>
               <Link
                 href="/coupon"
+                data-ga="coupon_click"
+                data-ga-label="hero"
                 className="group mt-5 flex items-center gap-4 rounded-2xl border-2 border-dashed border-wood bg-wood-light/70 px-5 py-3.5 transition hover:bg-wood-light"
               >
                 <span className="flex size-12 shrink-0 flex-col items-center justify-center rounded-full bg-wood text-white">
@@ -350,7 +352,7 @@ export default function HomePage() {
           をご確認ください。料金はupnow（税込）の価格です。
         </p>
         <div className="mt-8">
-          <BookingButton />
+          <BookingButton gaLabel="price" />
         </div>
       </Section>
 
@@ -546,6 +548,8 @@ export default function HomePage() {
             href={BOOKING_URL}
             target="_blank"
             rel="noopener"
+            data-ga="booking_click"
+            data-ga-label="bottom_cta"
             className="mt-8 inline-flex items-center justify-center rounded-full bg-white px-8 py-4 font-bold text-moss-dark transition hover:bg-moss-light"
           >
             最安価格で予約する（upnow）

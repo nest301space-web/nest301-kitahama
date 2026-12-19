@@ -196,7 +196,7 @@ export default function EquipmentPage() {
         <div className="mt-12 rounded-2xl bg-moss-light p-8 text-center">
           <p className="font-bold">空き状況の確認・ご予約はこちら（最安価格）</p>
           <div className="mt-4">
-            <BookingButton />
+            <BookingButton gaLabel="equipment" />
           </div>
         </div>
       </Container>

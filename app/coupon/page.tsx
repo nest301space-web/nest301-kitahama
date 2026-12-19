@@ -59,6 +59,8 @@ export default function CouponPage() {
             href={UPNOW_URL}
             target="_blank"
             rel="noopener"
+            data-ga="booking_click"
+            data-ga-label="coupon_page"
             className="inline-flex items-center justify-center rounded-full bg-moss px-8 py-4 font-bold text-white shadow-sm transition hover:bg-moss-dark"
           >
             upnowで予約してクーポンを使う

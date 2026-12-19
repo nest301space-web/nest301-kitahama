@@ -48,6 +48,7 @@ export function GET() {
     `- [写真ギャラリー](${SITE_URL}/gallery)`,
     `- [お客様の声](${SITE_URL}/reviews)`,
     `- [クーポン](${SITE_URL}/coupon)`,
+    `- [プライバシーポリシー](${SITE_URL}/privacy)`,
     `- [利用規約・キャンセルポリシー](${SITE_URL}/terms)`,
     "",
   ];

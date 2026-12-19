@@ -28,6 +28,8 @@ export function SiteHeader() {
             href={BOOKING_URL}
             target="_blank"
             rel="noopener"
+            data-ga="booking_click"
+            data-ga-label="header"
             className="rounded-full bg-moss px-4 py-2 text-sm font-bold text-white transition hover:bg-moss-dark"
           >
             予約する

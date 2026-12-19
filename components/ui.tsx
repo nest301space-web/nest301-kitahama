@@ -35,12 +35,14 @@ export function Section({
   );
 }
 
-export function BookingButton({ label = "空き状況を確認して予約する", className = "" }: { label?: string; className?: string }) {
+export function BookingButton({ label = "空き状況を確認して予約する", className = "", gaLabel = "button" }: { label?: string; className?: string; gaLabel?: string }) {
   return (
     <a
       href={BOOKING_URL}
       target="_blank"
       rel="noopener"
+      data-ga="booking_click"
+      data-ga-label={gaLabel}
       className={`inline-flex items-center justify-center gap-2 rounded-full bg-moss px-7 py-3.5 text-[0.95rem] font-bold text-white shadow-sm transition hover:bg-moss-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss ${className}`}
     >
       {label}
