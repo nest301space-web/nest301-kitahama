@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, JsonLd, TableWrap } from "@/components/ui";
+import { CancelPolicyChart } from "@/components/CancelPolicyChart";
 import { breadcrumbSchema, graph } from "@/lib/schema";
 import { OPTIONS_PAID, PRICING, RULES, SITE, yen } from "@/lib/site";
 
 const title = "利用規約・キャンセルポリシー";
-const description = `${SITE.name}の利用規約（禁止事項・注意事項・免責事項）とキャンセルポリシー。キャンセル料は15日前まで無料、14〜4日前20%、3〜2日前50%、1日前（前日）75%、当日100%です。`;
+const description = `${SITE.name}の利用規約（禁止事項・注意事項・免責事項）とキャンセルポリシー。キャンセル料は15日前まで無料、15日前を過ぎると10%、8日前を過ぎると25%、3日前を過ぎると50%、2日前を過ぎると75%、1日前を過ぎると100%です（upnowからご予約の場合）。`;
 
 export const metadata: Metadata = {
   title,
@@ -70,7 +71,7 @@ export default function TermsPage() {
 
         <H2 id="fees">4. 料金・割引</H2>
         <p className="mt-4 font-medium">
-          基本料金は1時間{yen(PRICING.hourly)}、1日{yen(PRICING.daily)}です（最低{PRICING.minHours}時間〜、{PRICING.bookAheadMonths}ヶ月先まで予約可）。
+          基本料金は1時間{yen(PRICING.hourly)}、1日貸切{yen(PRICING.daily)}〜です（最低{PRICING.minHours}時間〜、{PRICING.bookAheadMonths}ヶ月先まで予約可）。
         </p>
         <div className="mt-4">
           <TableWrap caption="割引">
@@ -117,24 +118,11 @@ export default function TermsPage() {
         </div>
 
         <H2 id="cancel">5. キャンセルポリシー</H2>
-        <p className="mt-4 font-medium">利用日の15日前まではキャンセル料はかかりません。14日前以降は、次の割合でキャンセル料が発生します。</p>
-        <div className="mt-4">
-          <TableWrap caption="キャンセル料">
-            <thead>
-              <tr>
-                <th scope="col">キャンセルの時期</th>
-                <th scope="col">キャンセル料</th>
-              </tr>
-            </thead>
-            <tbody>
-              {PRICING.cancellation.map((c) => (
-                <tr key={c.timing}>
-                  <th scope="row">{c.timing}</th>
-                  <td className="font-bold">{c.fee}%</td>
-                </tr>
-              ))}
-            </tbody>
-          </TableWrap>
+        <p className="mt-4 font-medium">
+          {PRICING.cancellationBase}の15日前までのキャンセルは無料です。それ以降のキャンセル料は次のとおりです。
+        </p>
+        <div className="mt-6">
+          <CancelPolicyChart />
         </div>
 
         <p className="mt-12 text-sm">

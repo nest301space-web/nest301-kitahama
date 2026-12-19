@@ -162,7 +162,7 @@ export default function EquipmentPage() {
         </p>
 
         <div className="mt-12 rounded-2xl bg-moss-light p-8 text-center">
-          <p className="font-bold">空き状況はインスタベースで確認できます</p>
+          <p className="font-bold">空き状況の確認・ご予約はこちら（最安価格）</p>
           <div className="mt-4">
             <BookingButton />
           </div>

@@ -32,6 +32,25 @@ export const reviews = data as Review[];
 
 export const featuredReviews = reviews.filter((r) => r.featured);
 
+/** レビュー投稿者のアイコン（性別・年代、不明な場合は用途で選ぶ） */
+export function avatarOf(r: Review): { src: string; label: string } {
+  const g = r.guest ?? "";
+  const age = Number(g.match(/(\d+)代/)?.[1] ?? 0);
+  if (g.includes("男性")) {
+    // 60代以上：髭眼鏡／50代：ネクタイ／それ以外：カジュアル3種からレビュー番号で固定的にランダム選択
+    const casual = ["male-20", "male-30", "male-40"];
+    const icon = age >= 60 ? "male-60" : age >= 50 ? "male-50" : casual[(r.id * 7 + 3) % casual.length];
+    return { src: `/images/avatars/${icon}.png`, label: g };
+  }
+  if (g.includes("女性")) {
+    // 20代：ポニーテール／30・40代：ボブ／それ以外：正面
+    const icon = age === 20 ? "female-20" : age === 30 || age === 40 ? "female-3040" : "female-50";
+    return { src: `/images/avatars/${icon}.png`, label: g };
+  }
+  if (r.category === "seminar") return { src: "/images/avatars/reader.png", label: "勉強会・セミナーのご利用者" };
+  return { src: "/images/avatars/group.png", label: r.people ? `${r.people}名でのご利用者` : "ご利用者" };
+}
+
 export function formatDate(date: string | null) {
   if (!date) return null;
   const [y, m] = date.split("-");

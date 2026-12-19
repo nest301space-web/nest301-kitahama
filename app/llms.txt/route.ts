@@ -1,4 +1,4 @@
-import { ACCESS, ADDRESS, BOOKING_URL, EQUIPMENT_FREE, FAQS, NETWORK, OPTIONS_PAID, PRICING, RATING, RULES, SITE, SITE_URL, SPEC, USES, yen } from "@/lib/site";
+import { COUPON, UPNOW_URL, ACCESS, ADDRESS, BOOKING_URL, EQUIPMENT_FREE, FAQS, NETWORK, OPTIONS_PAID, PRICING, RATING, RULES, SITE, SITE_URL, SPEC, USES, yen } from "@/lib/site";
 
 /** AIアシスタント向けの要約（/llms.txt）。マスターデータから自動生成 */
 export function GET() {
@@ -19,9 +19,12 @@ export function GET() {
     `- 目印: Googleマップで「NEST301」または「ライフ天神橋店」と検索。${ADDRESS.buildingHint}`,
     "",
     "## 料金",
-    `- 1時間 ${yen(PRICING.hourly)} / 1日 ${yen(PRICING.daily)}（最低${PRICING.minHours}時間〜、${PRICING.bookAheadMonths}ヶ月先まで予約可）`,
+    `- 1時間 ${yen(PRICING.hourly)}（税込・upnow） / 1日貸切 ${yen(PRICING.daily)}〜（最低${PRICING.minHours}時間〜、${PRICING.bookAheadMonths}ヶ月先まで予約可）`,
     ...PRICING.discounts.map((d) => `- ${d.label}: ${d.condition} ${d.rate}%割引`),
-    `- キャンセル料: ${PRICING.cancellation.map((c) => `${c.timing} ${c.fee}%`).join(" / ")}`,
+    `- キャンセル料（upnowからご予約の場合、基準は${PRICING.cancellationBase}）: ${PRICING.cancellation.map((c) => `${c.timing} ${c.fee}%`).join(" / ")}`,
+    "",
+    "## クーポン",
+    `- ${COUPON.rate}%オフ（コード: ${COUPON.code}、有効期限: ${COUPON.validUntilLabel}、予約サイトupnowでのみ使用可: ${UPNOW_URL}）`,
     "",
     "## 主な利用用途",
     ...USES.map((u) => `- ${u.title}`),
@@ -43,6 +46,7 @@ export function GET() {
     `- [設備・備品](${SITE_URL}/equipment)`,
     `- [写真ギャラリー](${SITE_URL}/gallery)`,
     `- [利用者レビュー](${SITE_URL}/reviews)`,
+    `- [クーポン](${SITE_URL}/coupon)`,
     `- [利用規約・キャンセルポリシー](${SITE_URL}/terms)`,
     "",
   ];

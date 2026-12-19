@@ -7,9 +7,8 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-line/70 bg-paper/90 backdrop-blur supports-[backdrop-filter]:bg-paper/75">
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-5 sm:px-8">
         <Link href="/" className="flex items-center gap-2" aria-label={`${SITE.name} トップページ`}>
-          <Image src="/images/logo.png" alt="" width={36} height={36} className="size-9 rounded-full" priority />
-          <span className="font-display text-xl font-semibold tracking-wide">NEST301</span>
-          <span className="text-sm text-ink-soft">北浜</span>
+          <Image src="/images/logo-yoko.png" alt="NEST301" width={1130} height={249} className="h-8 w-auto" priority />
+          <span className="text-sm font-bold text-moss-dark">北浜</span>
         </Link>
 
         <nav aria-label="メインメニュー" className="hidden lg:block">

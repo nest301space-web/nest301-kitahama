@@ -1,4 +1,4 @@
-import { ACCESS, ADDRESS, BOOKING_URL, EQUIPMENT_FREE, FAQS, NETWORK, OPTIONS_PAID, PRICING, RATING, SITE, SITE_URL, SPEC } from "@/lib/site";
+import { INSTABASE_URL, ACCESS, ADDRESS, BOOKING_URL, EQUIPMENT_FREE, FAQS, NETWORK, OPTIONS_PAID, PRICING, RATING, SITE, SITE_URL, SPEC } from "@/lib/site";
 
 const VENUE_ID = `${SITE_URL}/#venue`;
 
@@ -19,7 +19,7 @@ export function venueSchema() {
     description: SITE.summary,
     url: `${SITE_URL}/`,
     image: [`${SITE_URL}/images/gallery/room-tables-window.jpg`, `${SITE_URL}/images/gallery/room-overview.jpg`, `${SITE_URL}/images/gallery/exterior-building.jpg`],
-    logo: `${SITE_URL}/images/logo.png`,
+    logo: `${SITE_URL}/images/logo-mark.png`,
     address: {
       "@type": "PostalAddress",
       addressCountry: "JP",
@@ -53,18 +53,19 @@ export function venueSchema() {
     makesOffer: [
       {
         "@type": "Offer",
-        name: "時間貸し（最低1時間〜）",
+        name: "基本プラン（平日・土日祝、最低1時間〜）",
         priceCurrency: "JPY",
         price: PRICING.hourly,
-        priceSpecification: { "@type": "UnitPriceSpecification", price: PRICING.hourly, priceCurrency: "JPY", unitCode: "HUR", referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "HUR" } },
+        priceSpecification: { "@type": "UnitPriceSpecification", price: PRICING.hourly, priceCurrency: "JPY", valueAddedTaxIncluded: true, unitCode: "HUR", referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "HUR" } },
         url: BOOKING_URL,
       },
       {
         "@type": "Offer",
-        name: "1日貸し",
+        name: "1日貸切サテライトオフィスプラン",
+        description: "1日あたり14,080円（税込）〜",
         priceCurrency: "JPY",
         price: PRICING.daily,
-        priceSpecification: { "@type": "UnitPriceSpecification", price: PRICING.daily, priceCurrency: "JPY", unitCode: "DAY", referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "DAY" } },
+        priceSpecification: { "@type": "UnitPriceSpecification", minPrice: PRICING.daily, price: PRICING.daily, priceCurrency: "JPY", valueAddedTaxIncluded: true, unitCode: "DAY", referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "DAY" } },
         url: BOOKING_URL,
       },
       ...OPTIONS_PAID.map((o) => ({
@@ -73,13 +74,14 @@ export function venueSchema() {
         description: o.detail,
         priceCurrency: "JPY",
         price: o.price,
+        priceSpecification: { "@type": "UnitPriceSpecification", price: o.price, priceCurrency: "JPY", valueAddedTaxIncluded: true, unitCode: "HUR" },
       })),
     ],
     potentialAction: {
       "@type": "ReserveAction",
       target: { "@type": "EntryPoint", urlTemplate: BOOKING_URL, actionPlatform: ["https://schema.org/DesktopWebPlatform", "https://schema.org/MobileWebPlatform"] },
     },
-    sameAs: [BOOKING_URL],
+    sameAs: [INSTABASE_URL],
   };
 }
 

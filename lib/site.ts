@@ -7,8 +7,11 @@
 /** 公開URL（Vercelの環境変数 NEXT_PUBLIC_SITE_URL で上書き。末尾スラッシュなし） */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://nest301-kitahama.vercel.app").replace(/\/$/, "");
 
-/** 予約ページ（インスタベース） */
-export const BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL ?? "https://www.instabase.jp/space/3559018545";
+/** 予約ページ（自社予約サイト upnow。最安価格・クーポン利用可） */
+export const BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL ?? "https://upnow.jp/nest301/kitahama/book";
+
+/** インスタベースの掲載ページ（評価の出典。構造化データの sameAs に使用） */
+export const INSTABASE_URL = "https://www.instabase.jp/space/3559018545";
 
 export const SITE = {
   name: "NEST301 北浜",
@@ -18,7 +21,7 @@ export const SITE = {
   summary:
     "NEST301 北浜は、大阪・北浜駅から徒歩5分にある1〜9名用の貸切レンタルスペース（19㎡）です。モニター4台・高速光回線・電動昇降デスクを無料で使え、少人数の会議やテレワーク、勉強会、YouTube撮影に向いています。",
   description:
-    "大阪・北浜駅徒歩5分の貸切レンタルスペース。1〜9名・19㎡、1時間1,375円から。モニター4台、実測約150MbpsのWi-Fiと有線LAN、電動昇降デスクを無料で利用可能。会議・テレワーク・勉強会・撮影に。平均評価4.9（328件）。",
+    "大阪・北浜駅徒歩5分の貸切レンタルスペース。1〜9名・19㎡、1時間1,232円から。モニター4台、実測約150MbpsのWi-Fiと有線LAN、電動昇降デスクを無料で利用可能。会議・テレワーク・勉強会・撮影に。平均評価4.9（328件）。",
 } as const;
 
 export const ADDRESS = {
@@ -76,18 +79,44 @@ export const SPEC = {
   ],
 } as const;
 
+/** ご利用用途（例）。写真はイメージ（public/images/uses/） */
 export const USES = [
-  { title: "会議・打ち合わせ", text: "大型テーブルと高解像度モニターで、資料を映しながら少人数で話し合えます。", icon: "meeting" },
-  { title: "テレワーク", text: "電動昇降デスクと有線LANで、1人でも長時間の作業がしやすい環境です。", icon: "laptop" },
-  { title: "勉強会・セミナー", text: "ホワイトボード2台、9名着席可。オンライン配信も有線LANで安定します。", icon: "board" },
-  { title: "ワークショップ・教室", text: "ものづくりやカルチャー教室に。土足OKで準備や片付けがラクです。", icon: "craft" },
-  { title: "撮影スタジオ", text: "YouTubeやセミナー動画の撮影に。ビデオライト・三脚2本・姿見鏡を無料で使えます。", icon: "camera" },
-  { title: "映画鑑賞・推しの上映会", text: "プロジェクター（有料）とスクリーン、スピーカーで大画面上映ができます。", icon: "film" },
+  { title: "ミーティング・商談", text: "大型テーブルと高解像度モニターで、資料を映しながら打ち合わせができます。", image: "/images/uses/meeting.jpg", alt: "テーブルを囲んで打ち合わせをする人たち（イメージ）", icon: "meeting" },
+  { title: "オンライン会議・面接", text: "有線LAN（実測約300〜900Mbps）とWi-Fiで、Web会議やオンライン面接に。", image: "/images/uses/online.jpg", alt: "ノートパソコンでオンライン会議をする人（イメージ）", icon: "laptop" },
+  { title: "教室・ワークショップ", text: "9名着席可。土足OKで、ものづくりやカルチャー教室にも使えます。", image: "/images/uses/workshop.jpg", alt: "手に持ったフラワーアレンジメントのブーケ（イメージ）", icon: "craft" },
+  { title: "サテライトオフィス・テレワーク", text: "電動昇降デスクとモニターで、1人でも長時間の作業がしやすい環境です。", image: "/images/uses/telework.jpg", alt: "ノートパソコンで作業する手元（イメージ）", icon: "board" },
+  { title: "ポートレート・写真撮影", text: "木目とグリーンの内装を背景に。姿見鏡・ビデオライトを無料で使えます。", image: "/images/uses/portrait.jpg", alt: "グレーの背景で撮影された女性のポートレート（イメージ）", icon: "camera" },
+  { title: "動画撮影・配信", text: "YouTube撮影やライブ配信に。三脚2本・ビデオライトを無料で使えます。", image: "/images/uses/video.jpg", alt: "カメラ・マイク・ノートパソコンを並べた撮影セット（イメージ）", icon: "film" },
 ] as const;
 
+/** キャッチコピーと紹介文（旧公式サイトのトップページより） */
+export const COPY = {
+  catch: ["北浜5分。", "カフェ風レンタルスペース。"],
+  intro: [
+    "NEST301は、クリエイティブな時間、仲間や大切な人との楽しく有意義なひとときを過ごせる「巣」のような存在になりたい、そんな想いから造られたレンタルスペースです。",
+  ],
+} as const;
+
+/** 自社予約サイト（upnow）。クーポンはここでのみ使える */
+export const UPNOW_URL = BOOKING_URL;
+
+export const COUPON = {
+  code: "nest1231",
+  rate: 10,
+  validUntil: "2026-12-31",
+  validUntilLabel: "2026年12月31日",
+  conditions: ["直前割・早割との併用可", "税抜2,000円以上のご予約で使えます", "期間中1回のみ使えます"],
+  howTo: "当スペースの予約サイト【upnow】で予約内容を選択後、「お客様情報入力」画面でクーポンコードを入力してください。",
+  notes: ["【upnow】以外の予約サイト（インスタベース、スペースマーケットなど）では使えません。"],
+} as const;
+
 export const PRICING = {
-  hourly: 1375,
+  /** upnow 基本プラン（平日・土日祝）税込 */
+  hourly: 1232,
+  /** upnow 1日貸切サテライトオフィスプラン（税込・〜） */
   daily: 14080,
+  dailyFrom: true,
+  source: "upnow",
   minHours: 1,
   bookAheadMonths: 12,
   discounts: [
@@ -96,13 +125,17 @@ export const PRICING = {
     { label: "早割", condition: "45〜89日前", rate: 15 },
     { label: "早割", condition: "90〜360日前", rate: 20 },
   ],
+  /** キャンセル料（upnowからご予約の場合）。基準はご利用日初日の開始時間、料率はご利用料金に対する割合 */
   cancellation: [
-    { timing: "15日前まで", fee: 0 },
-    { timing: "14〜4日前", fee: 20 },
-    { timing: "3日前〜2日前", fee: 50 },
-    { timing: "1日前（前日）", fee: 75 },
-    { timing: "当日", fee: 100 },
+    { timing: "15日前まで", detail: "開始時間の15日前までのキャンセル", fee: 0 },
+    { timing: "15日前〜8日前", detail: "開始時間の15日前を過ぎてのキャンセル", fee: 10 },
+    { timing: "8日前〜3日前", detail: "開始時間の8日前を過ぎてのキャンセル", fee: 25 },
+    { timing: "3日前〜2日前", detail: "開始時間の3日前を過ぎてのキャンセル", fee: 50 },
+    { timing: "2日前〜1日前", detail: "開始時間の2日前を過ぎてのキャンセル", fee: 75 },
+    { timing: "1日前以降", detail: "開始時間の1日前を過ぎてのキャンセル", fee: 100 },
   ],
+  cancellationNote: "※upnowからご予約の場合",
+  cancellationBase: "ご利用日初日の開始時間",
 } as const;
 
 export const EQUIPMENT_FREE: { group: string; items: string[] }[] = [
@@ -136,8 +169,8 @@ export const EQUIPMENT_FREE: { group: string; items: string[] }[] = [
 ];
 
 export const OPTIONS_PAID = [
-  { name: "プロジェクター", detail: "エプソン EH-TW5200（フルHD）", price: 990, unit: "台" },
-  { name: "プロジェクター用スクリーン", detail: "80インチ（4:3）", price: 330, unit: "枚" },
+  { name: "プロジェクター", detail: "エプソン EH-TW5200（フルHD）", price: 990, unit: "時間" },
+  { name: "プロジェクター用スクリーン", detail: "80インチ（4:3）", price: 330, unit: "時間" },
 ] as const;
 
 export const NETWORK = {

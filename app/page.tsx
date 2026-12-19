@@ -3,8 +3,9 @@ import Link from "next/link";
 import { BookingButton, Container, JsonLd, Section, Stars, TableWrap } from "@/components/ui";
 import { ReviewCard } from "@/components/ReviewCard";
 import { featuredReviews, reviews } from "@/lib/reviews";
-import { GALLERY_PHOTOS, GALLERY_PREVIEW, HERO_SLIDES, USE_PHOTOS } from "@/lib/photos";
+import { GALLERY_PHOTOS, GALLERY_PREVIEW, HERO_SLIDES } from "@/lib/photos";
 import { HeroCarousel } from "@/components/HeroCarousel";
+import { CancelPolicyChart } from "@/components/CancelPolicyChart";
 import { faqSchema, graph, venueSchema, websiteSchema } from "@/lib/schema";
 import {
   ACCESS,
@@ -19,6 +20,8 @@ import {
   SITE,
   SPEC,
   USES,
+  COPY,
+  COUPON,
   yen,
 } from "@/lib/site";
 
@@ -54,10 +57,10 @@ export default function HomePage() {
                 平均 {RATING.value}（{RATING.count}件）・{RATING.badges[0]}
               </p>
               <h1 className="mt-5 font-display text-4xl leading-tight font-semibold tracking-wide sm:text-5xl">{SITE.name}</h1>
-              <p className="mt-4 text-lg font-medium sm:text-xl">
-                カフェ風の個室で、
-                <br className="sm:hidden" />
-                会議も撮影も。
+              <p className="mt-4 font-display text-2xl leading-snug font-semibold text-moss-dark sm:text-3xl">
+                {COPY.catch[0]}
+                <br />
+                {COPY.catch[1]}
               </p>
               <p className="mt-3 text-ink-soft">
                 北浜駅徒歩5分、1〜9名で貸切できるレンタルスペース。モニター4台・高速光回線・電動昇降デスクを無料でお使いいただけます。
@@ -71,6 +74,12 @@ export default function HomePage() {
                   写真をもっと見る
                 </Link>
               </div>
+              <p className="mt-5 text-sm">
+                <Link href="/coupon" className="font-bold text-moss underline underline-offset-4">
+                  {COUPON.rate}%オフクーポンはこちら
+                </Link>
+                <span className="ml-2 text-xs text-wood">※{COUPON.validUntilLabel}まで</span>
+              </p>
             </div>
             <dl className="grid grid-cols-2 gap-3">
               {keyFacts.map((f) => (
@@ -96,31 +105,54 @@ export default function HomePage() {
         </Container>
       </section>
 
+      {/* 紹介文 */}
+      <Section id="about" eyebrow="About" title="「巣」のようなレンタルスペース">
+        <div className="max-w-3xl space-y-4 text-[1.02rem] leading-loose">
+          <p>{COPY.intro[0]}</p>
+          <p>
+            2021年の春オープン以来、会議や商談、サテライトオフィス、各種ワークショップ、写真や動画撮影など、さまざまなシーンで
+            <Link href="/reviews" className="font-bold text-moss underline underline-offset-4">
+              たくさんの方々
+            </Link>
+            にご利用いただいております。
+          </p>
+          <p>
+            パーティースペースだとカジュアルすぎる・靴を脱がないといけない、でも会議室だと事務的すぎる、などでお悩みの方にぴったりの
+            <Link href="/gallery" className="font-bold text-moss underline underline-offset-4">
+              落ち着いたおしゃれな空間
+            </Link>
+            です。
+          </p>
+        </div>
+      </Section>
+
       {/* 利用用途 */}
-      <Section id="uses" eyebrow="Use cases" title="主な利用用途" lead="少人数の会議・テレワークから、撮影・上映会まで1室でまかなえます。">
+      <Section id="uses" eyebrow="Use cases" title="ご利用用途（例）" tone="cream" lead="少人数の会議・テレワークから、教室・撮影まで1室でまかなえます。">
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {USES.map((u) => {
-            const photo = USE_PHOTOS[u.icon];
-            return (
-              <li key={u.title} className="overflow-hidden rounded-2xl border border-line bg-white">
-                <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw" className="aspect-[3/2] w-full object-cover" />
-                <div className="p-5">
-                  <h3 className="flex items-center gap-2 font-bold">
-                    <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5 fill-moss">
-                      <path d={ICONS[u.icon]} />
-                    </svg>
-                    {u.title}
-                  </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{u.text}</p>
-                </div>
-              </li>
-            );
-          })}
+          {USES.map((u) => (
+            <li key={u.title} className="overflow-hidden rounded-2xl border border-line bg-white">
+              <Image src={u.image} alt={u.alt} width={600} height={400} sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw" className="aspect-[3/2] w-full object-cover" />
+              <div className="p-5">
+                <h3 className="flex items-center gap-2 font-bold">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5 fill-moss">
+                    <path d={ICONS[u.icon]} />
+                  </svg>
+                  {u.title}
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{u.text}</p>
+              </div>
+            </li>
+          ))}
         </ul>
+        <p className="mt-4 text-xs text-ink-soft">
+          ※写真はイメージです。スペース内の写真は
+          <Link href="/gallery" className="text-moss underline underline-offset-4">ギャラリー</Link>
+          をご覧ください。このほか、映画鑑賞・推しの上映会にもご利用いただけます（プロジェクターは有料オプション）。
+        </p>
       </Section>
 
       {/* ギャラリー抜粋 */}
-      <Section id="gallery" eyebrow="Gallery" title="内観・外観の写真" tone="cream" lead={`外観はレトロなビルですが、室内はリノベーション済みです。写真${GALLERY_PHOTOS.length}枚をギャラリーで公開しています。`}>
+      <Section id="gallery" eyebrow="Gallery" title="内観・外観の写真" lead={`外観はレトロなビルですが、室内はリノベーション済みです。写真${GALLERY_PHOTOS.length}枚をギャラリーで公開しています。`}>
         <ul className="grid grid-cols-2 gap-3 md:grid-cols-3">
           {GALLERY_PREVIEW.map((p) => (
             <li key={p.src}>
@@ -138,6 +170,7 @@ export default function HomePage() {
       {/* スペック */}
       <Section
         id="spec"
+        tone="cream"
         eyebrow="Spec"
         title="スペース概要"
         lead={`${SPEC.capacityLabel}・${SPEC.areaLabel}の個室を貸切で使えます。土足OK・飲食持込可・全館禁煙です。`}
@@ -180,7 +213,6 @@ export default function HomePage() {
       {/* 設備 */}
       <Section
         id="equipment"
-        tone="cream"
         eyebrow="Equipment"
         title="無料設備・有料オプション"
         lead="モニター4台や電動昇降デスク、撮影用のビデオライト・三脚まで無料です。プロジェクターとスクリーンは有料オプションです。"
@@ -238,9 +270,10 @@ export default function HomePage() {
       {/* 料金 */}
       <Section
         id="price"
+        tone="cream"
         eyebrow="Price"
         title="料金・割引"
-        lead={`1時間${yen(PRICING.hourly)}、1日${yen(PRICING.daily)}です。当日予約は10%、30日以上前の予約は最大20%割引になります。`}
+        lead={`1時間${yen(PRICING.hourly)}（税込）から、1日貸切は${yen(PRICING.daily)}〜です。当日予約は10%、30日以上前の予約は最大20%割引になります。`}
       >
         <div className="grid gap-6 lg:grid-cols-2">
           <div>
@@ -253,8 +286,8 @@ export default function HomePage() {
                     <td className="text-lg font-bold">{yen(PRICING.hourly)}</td>
                   </tr>
                   <tr>
-                    <th scope="row">1日</th>
-                    <td className="text-lg font-bold">{yen(PRICING.daily)}</td>
+                    <th scope="row">1日貸切</th>
+                    <td className="text-lg font-bold">{yen(PRICING.daily)}〜</td>
                   </tr>
                   <tr>
                     <th scope="row">最低利用時間</th>
@@ -292,12 +325,15 @@ export default function HomePage() {
             </div>
           </div>
         </div>
-        <p className="mt-6 text-sm text-ink-soft">
-          キャンセル料は15日前まで無料です。詳しくは
+        <div className="mt-8">
+          <CancelPolicyChart />
+        </div>
+        <p className="mt-3 text-sm text-ink-soft">
+          詳しくは
           <Link href="/terms#cancel" className="font-bold text-moss underline underline-offset-4">
             キャンセルポリシー
           </Link>
-          をご確認ください。
+          をご確認ください。料金はupnow（税込）の価格です。
         </p>
         <div className="mt-8">
           <BookingButton />
@@ -307,7 +343,6 @@ export default function HomePage() {
       {/* レビュー */}
       <Section
         id="reviews"
-        tone="cream"
         eyebrow="Reviews"
         title="利用者の声"
         lead={`平均総合評価は${RATING.value}（${RATING.count}件・${RATING.source}実績）です。チェックイン・スタッフ対応・清潔感・掲載情報の正確さはいずれも4.9と評価されています。`}
@@ -353,6 +388,7 @@ export default function HomePage() {
       {/* アクセス */}
       <Section
         id="access"
+        tone="cream"
         eyebrow="Access"
         title="アクセス"
         lead="北浜駅（大阪メトロ堺筋線）から徒歩5分、天満橋駅から徒歩6〜7分です。ライフ天神橋店の道路を挟んだ向かい、茶色いビルの3階にあります。"
@@ -412,7 +448,7 @@ export default function HomePage() {
       </Section>
 
       {/* FAQ */}
-      <Section id="faq" tone="cream" eyebrow="FAQ" title="よくある質問" lead="ビルの外観、冬の寒さ、外の音など、ご予約前によくいただく質問にお答えします。">
+      <Section id="faq" eyebrow="FAQ" title="よくある質問" lead="ビルの外観、冬の寒さ、外の音など、ご予約前によくいただく質問にお答えします。">
         <div className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white">
           {FAQS.map((f) => (
             <details key={f.q} className="faq group">
@@ -454,7 +490,7 @@ export default function HomePage() {
             rel="noopener"
             className="mt-8 inline-flex items-center justify-center rounded-full bg-white px-8 py-4 font-bold text-moss-dark transition hover:bg-moss-light"
           >
-            インスタベースで予約する
+            最安価格で予約する（upnow）
           </a>
         </Container>
       </section>

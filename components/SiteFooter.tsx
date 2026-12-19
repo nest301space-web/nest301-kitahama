@@ -32,11 +32,14 @@ export function SiteFooter() {
               <Link href="/reviews" className="hover:text-white">利用者レビュー</Link>
             </li>
             <li>
+              <Link href="/coupon" className="hover:text-white">クーポン</Link>
+            </li>
+            <li>
               <Link href="/terms" className="hover:text-white">利用規約・キャンセルポリシー</Link>
             </li>
             <li>
               <a href={BOOKING_URL} target="_blank" rel="noopener" className="hover:text-white">
-                予約ページ（インスタベース）
+                予約ページ（upnow・最安価格）
               </a>
             </li>
           </ul>
