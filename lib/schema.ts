@@ -8,7 +8,7 @@ export function venueSchema() {
     ...EQUIPMENT_FREE.flatMap((g) => g.items).map((name) => ({ "@type": "LocationFeatureSpecification", name, value: true })),
     ...NETWORK.rows.map((n) => ({ "@type": "LocationFeatureSpecification", name: `${n.type}（${n.speed}）`, value: true })),
     { "@type": "LocationFeatureSpecification", name: "土足OK", value: true },
-    { "@type": "LocationFeatureSpecification", name: "飲食持込可（飲酒・騒音・強い匂いは禁止）", value: true },
+    { "@type": "LocationFeatureSpecification", name: "飲食持込可（飲酒・火器の使用・調理は厳禁）", value: true },
   ];
 
   return {

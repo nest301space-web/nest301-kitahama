@@ -72,7 +72,7 @@ export const SPEC = {
     { label: "フロア", value: "3階（エレベーターあり）" },
     { label: "土足", value: "OK（靴のまま入室できます）" },
     { label: "喫煙", value: "全館完全禁煙（敷地内・1階エントランス周辺含む）" },
-    { label: "飲食", value: "持込可（飲酒・騒音・強い匂いは禁止）" },
+    { label: "飲食", value: "持込可（飲酒・火器の使用・調理は厳禁。強い匂いの残るものはお控えください）" },
     { label: "インターネット", value: "Wi-Fi 実測約150Mbps／有線LAN 実測約300〜900Mbps" },
     { label: "入室方法", value: "現地キーボックス（詳細は予約確定後にご案内）" },
     { label: "請求書", value: "インボイス対応" },
@@ -85,8 +85,8 @@ export const USES = [
   { title: "オンライン会議・面接", text: "有線LAN（実測約300〜900Mbps）とWi-Fiで、Web会議やオンライン面接に。", image: "/images/uses/online.jpg", alt: "ノートパソコンでオンライン会議をする人（イメージ）", icon: "laptop" },
   { title: "教室・ワークショップ", text: "9名着席可。土足OKで、ものづくりやカルチャー教室にも使えます。", image: "/images/uses/workshop.jpg", alt: "手に持ったフラワーアレンジメントのブーケ（イメージ）", icon: "craft" },
   { title: "サテライトオフィス・テレワーク", text: "電動昇降デスクとモニターで、1人でも長時間の作業がしやすい環境です。", image: "/images/uses/telework.jpg", alt: "ノートパソコンで作業する手元（イメージ）", icon: "board" },
-  { title: "ポートレート・写真撮影", text: "木目とグリーンの内装を背景に。姿見鏡・ビデオライトを無料で使えます。", image: "/images/uses/portrait.jpg", alt: "グレーの背景で撮影された女性のポートレート（イメージ）", icon: "camera" },
-  { title: "動画撮影・配信", text: "YouTube撮影やライブ配信に。三脚2本・ビデオライトを無料で使えます。", image: "/images/uses/video.jpg", alt: "カメラ・マイク・ノートパソコンを並べた撮影セット（イメージ）", icon: "film" },
+  { title: "ポートレート・写真撮影", text: "グレーウォール、サブウェイタイル柄の壁などを背景に。ミラー、リングライト無料です。", image: "/images/uses/portrait.jpg", alt: "グレーの背景で撮影された女性のポートレート（イメージ）", icon: "camera" },
+  { title: "動画撮影・配信", text: "YouTube撮影やライブ配信に。ミニ三脚2本・リングライトを無料で使えます。", image: "/images/uses/video.jpg", alt: "カメラ・マイク・ノートパソコンを並べた撮影セット（イメージ）", icon: "film" },
 ] as const;
 
 /** キャッチコピーと紹介文（旧公式サイトのトップページより） */
@@ -121,9 +121,8 @@ export const PRICING = {
   bookAheadMonths: 12,
   discounts: [
     { label: "直前割", condition: "当日予約", rate: 10 },
-    { label: "早割", condition: "30〜44日前", rate: 10 },
-    { label: "早割", condition: "45〜89日前", rate: 15 },
-    { label: "早割", condition: "90〜360日前", rate: 20 },
+    { label: "早割", condition: "30〜59日前", rate: 15 },
+    { label: "早割", condition: "60〜360日前", rate: 20 },
   ],
   /** キャンセル料（upnowからご予約の場合）。基準はご利用日初日の開始時間、料率はご利用料金に対する割合 */
   cancellation: [
@@ -188,7 +187,7 @@ export const RULES = {
     "電動昇降デスクの移動",
     "デスク側の窓の開閉（換気は北側の大窓をご利用ください）",
     "喫煙（全館完全禁煙。敷地内・1階エントランス周辺を含みます）",
-    "飲酒、騒音、強い匂いの出る飲食",
+    "飲酒・火器の使用・調理（強い匂いの残る飲食物もお控えください）",
   ],
   notes: [
     "入室は現地のキーボックスを使います。詳細は予約確定後にご案内します。",
@@ -230,7 +229,7 @@ export const FAQS: Faq[] = [
   },
   {
     q: "飲食はできますか？",
-    a: "飲食物の持ち込みは可能です。ただし、飲酒・騒音・強い匂いの出るものはご遠慮ください。",
+    a: "飲食物の持ち込みは可能です。ただし、飲酒・火器の使用・調理は厳禁です。強い匂いの残るものはお控えください。",
   },
   {
     q: "タバコは吸えますか？",

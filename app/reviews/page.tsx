@@ -6,8 +6,8 @@ import { CATEGORIES, reviews } from "@/lib/reviews";
 import { breadcrumbSchema, graph } from "@/lib/schema";
 import { RATING, SITE } from "@/lib/site";
 
-const title = `利用者レビュー${reviews.length}件（会議・撮影・セミナー・ワークショップ）`;
-const description = `${SITE.name}の利用者レビュー${reviews.length}件を、会議・撮影・セミナー・ワークショップなど用途別、評価別に絞り込んで読めます。平均総合評価${RATING.value}（${RATING.count}件・${RATING.source}実績）。`;
+const title = `お客様の声（レビュー${reviews.length}件）`;
+const description = `${SITE.name}にいただいたレビュー${reviews.length}件を原文のまま掲載。会議・撮影・セミナー・ワークショップなど用途別、評価別に絞り込んで読めます。5点満点中で平均${RATING.value}点。`;
 
 export const metadata: Metadata = {
   title,
@@ -22,18 +22,19 @@ export default function ReviewsPage() {
 
   return (
     <>
-      <JsonLd data={graph(breadcrumbSchema([{ name: "利用者レビュー", path: "/reviews" }]))} />
+      <JsonLd data={graph(breadcrumbSchema([{ name: "お客様の声", path: "/reviews" }]))} />
       <Container className="py-12 sm:py-16">
         <nav aria-label="パンくずリスト" className="text-xs text-ink-soft">
-          <Link href="/" className="hover:text-moss">トップ</Link> / <span>利用者レビュー</span>
+          <Link href="/" className="hover:text-moss">トップ</Link> / <span>お客様の声</span>
         </nav>
-        <h1 className="mt-4 font-display text-3xl font-semibold sm:text-4xl">利用者レビュー</h1>
-        <p className="mt-4 max-w-3xl font-medium">
-          {SITE.name}をご利用いただいた方のレビュー{reviews.length}件を掲載しています。用途と評価で絞り込めます。
-        </p>
-        <p className="mt-2 max-w-3xl text-sm text-ink-soft">
-          平均総合評価 {RATING.value} / {RATING.best}（{RATING.count}件）は{RATING.source}上の実績です。このページには、そのうち独自に整理した{reviews.length}件を、評価の高低にかかわらずすべて掲載しています。
-        </p>
+        <h1 className="mt-4 font-display text-3xl font-semibold sm:text-4xl">お客様の声</h1>
+        <p className="mt-4 max-w-3xl font-medium">お客様の声は私たちの宝物。</p>
+        <div className="mt-3 max-w-3xl space-y-3 text-[0.95rem] leading-relaxed text-ink-soft">
+          <p>約400件の評価と200件以上のレビューメッセージをいただいております（2026年12月時点）。</p>
+          <p>
+            2021年春のオープン以来、たくさんのお客様からレビューが寄せられ、本当にありがたいことに5点満点中で平均4.9点の高評価をいただいております。このページでは、NEST301のご利用を検討されている方に参考にしていただけるよう、頂戴したすべてのレビュー文を掲載しております（もちろん、せっかくお時間をかけていただいた文章ですので、編集はいっさい行っておりません）。うれしいお言葉もイマイチな点へのご指摘も、すべてありがたいご意見として受け止め運営改善に取り組んで参りました。今後も皆さまからのご意見を元に、より使いやすく居心地のいいスペースを目指してまいります。
+          </p>
+        </div>
 
         <div className="mt-6 overflow-x-auto rounded-2xl border border-line bg-white">
           <table className="data-table">

@@ -6,7 +6,7 @@
  *
  * - ダブルクォートで囲まれた改行入りセル（TSV）に対応
  * - 用途を7カテゴリに分類
- * - NG表現（サイト掲載不可の表現）は本文・タイトルから削除し、edited フラグを立てる
+ * - レビュー本文・タイトルは原文のまま（編集しない）。NG表現ルールはサイト側の文章にのみ適用
  * - 代表レビュー（トップ掲載6件）に featured フラグを立てる
  */
 import { readFileSync, writeFileSync } from "node:fs";
@@ -20,17 +20,15 @@ const OUT = join(root, "data/reviews.json");
 /** トップページに掲載する代表レビュー（ホスピタリティ / 事前空調 / 設備 / 高速回線） */
 const FEATURED_IDS = [63, 85, 59, 51, 115, 10];
 
-/** サイトに掲載できない表現。該当箇所は削除し「一部表現を編集」と表示する */
-const NG_PATTERN = /(北浜駅直結|駅直結|駅チカ|駅ちか)[、。,，でな！!]?/g;
 
 /** 用途（インスタベースの用途名）→ サイト上のカテゴリ */
 const CATEGORY_MAP = {
   meeting: ["会議・商談", "会議・打ち合わせ", "ビジネス", "その他のビジネス", "オフサイトミーティング", "面接・試験", "面接・面談"],
-  seminar: ["自習・勉強会", "勉強・読書", "その他の勉強・読書", "読書会", "勉強会・セミナー", "セミナー・研修", "オンラインセミナー", "資格・試験対策教室"],
-  shooting: ["撮影・収録", "動画撮影", "スタジオ撮影", "ポートレート", "撮影・配信", "商品撮影・物撮り", "インタビュー・収録", "インタビュー・取材"],
-  workshop: ["ワークショップ", "レッスン・講座", "その他のレッスン・講座", "メイク", "占い", "カウンセリング"],
+  seminar: ["自習・勉強会", "勉強・読書", "その他の勉強・読書", "読書会", "勉強会・セミナー", "セミナー・研修", "オンラインセミナー", "資格・試験対策教室", "自習"],
+  shooting: ["撮影・収録", "動画撮影", "スタジオ撮影", "ポートレート", "撮影・配信", "商品撮影・物撮り", "インタビュー・収録", "インタビュー・取材", "コスプレ"],
+  workshop: ["ワークショップ", "レッスン・講座", "その他のレッスン・講座", "メイク", "占い", "カウンセリング", "塾・お教室"],
   telework: ["テレワーク", "作業"],
-  event: ["上映会・映画鑑賞", "趣味・遊び", "オフ会・交流会", "交流会・ミートアップ", "その他のビジネスイベント"],
+  event: ["上映会・映画鑑賞", "趣味・遊び", "オフ会・交流会", "交流会・ミートアップ", "その他のビジネスイベント", "イベント"],
 };
 
 function categoryOf(purpose) {
@@ -79,9 +77,8 @@ const decode = (s) =>
   s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 
 function clean(s) {
-  const decoded = decode(s).replace(/\r/g, "").trim();
-  const replaced = decoded.replace(NG_PATTERN, "").replace(/\n{3,}/g, "\n\n").trim();
-  return { text: replaced, edited: replaced !== decoded };
+  const text = decode(s).replace(/\r/g, "").trim();
+  return { text, edited: false };
 }
 
 function pick(meta, label) {
@@ -135,4 +132,3 @@ writeFileSync(OUT, JSON.stringify(reviews, null, 2) + "\n");
 const byCat = reviews.reduce((acc, r) => ((acc[r.category] = (acc[r.category] ?? 0) + 1), acc), {});
 console.log(`✔ ${reviews.length}件を書き出しました → data/reviews.json`);
 console.log("  カテゴリ別:", byCat);
-console.log("  表現を編集したレビュー:", reviews.filter((r) => r.edited).map((r) => `No.${r.id}`).join(", ") || "なし");

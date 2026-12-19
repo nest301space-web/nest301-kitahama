@@ -29,7 +29,7 @@ export function SiteFooter() {
               <Link href="/gallery" className="hover:text-white">写真ギャラリー</Link>
             </li>
             <li>
-              <Link href="/reviews" className="hover:text-white">利用者レビュー</Link>
+              <Link href="/reviews" className="hover:text-white">お客様の声</Link>
             </li>
             <li>
               <Link href="/coupon" className="hover:text-white">クーポン</Link>

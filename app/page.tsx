@@ -25,6 +25,17 @@ import {
   yen,
 } from "@/lib/site";
 
+const FACT_ICONS: Record<string, string> = {
+  // 電車
+  train: "M12 2c-4 0-8 .5-8 4v9.5A3.5 3.5 0 0 0 7.5 19L6 20.5v.5h2.2l2-2h3.6l2 2H18v-.5L16.5 19a3.5 3.5 0 0 0 3.5-3.5V6c0-3.5-4-4-8-4Zm-6 4h12v5H6V6Zm1.5 8.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm9 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Z",
+  // 人
+  people: "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm7.5 0a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM9 13c-3.3 0-7 1.7-7 4.5V20h14v-2.5C16 14.7 12.3 13 9 13Zm7.5 0c-.6 0-1.2.1-1.8.2 1.4 1 2.3 2.4 2.3 4.3V20h5v-2.5c0-2.8-3.1-4.5-5.5-4.5Z",
+  // 円
+  yen: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm3.6 5-2.7 4.5H15v1.5h-2.2v1.2H15v1.5h-2.2V18h-1.6v-2.3H9v-1.5h2.2V13H9v-1.5h2.1L8.4 7h1.8L12 10.2 13.8 7h1.8Z",
+  // きらめき（特徴）
+  spark: "M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9L12 2Zm6.5 11 .9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9.9-2.6Z",
+};
+
 const ICONS: Record<string, string> = {
   meeting: "M4 6h16v9H4V6Zm2 2v5h12V8H6Zm-1 9h14v2H5v-2Z",
   laptop: "M5 5h14v10H5V5Zm2 2v6h10V7H7ZM2 17h20v2H2v-2Z",
@@ -36,10 +47,10 @@ const ICONS: Record<string, string> = {
 
 export default function HomePage() {
   const keyFacts = [
-    { k: "アクセス", v: "北浜駅 徒歩5分" },
-    { k: "定員・広さ", v: `${SPEC.capacityMin}〜${SPEC.capacityMax}名・${SPEC.areaLabel}` },
-    { k: "料金", v: `1時間 ${yen(PRICING.hourly)}〜` },
-    { k: "設備", v: "モニター4台・光回線" },
+    { k: "アクセス", v: "北浜駅 徒歩5分", icon: "train" },
+    { k: "定員・広さ", v: `${SPEC.capacityMin}〜${SPEC.capacityMax}名・${SPEC.areaLabel}`, icon: "people" },
+    { k: "料金", v: `1時間 ${yen(PRICING.hourly)}〜`, icon: "yen" },
+    { k: "特徴", v: "土足OK、高速光回線", icon: "spark" },
   ];
 
   return (
@@ -54,7 +65,7 @@ export default function HomePage() {
             <div>
               <p className="inline-flex items-center gap-2 rounded-full border border-line bg-white/70 px-3 py-1 text-xs font-bold text-moss-dark">
                 <Stars value={RATING.value} />
-                平均 {RATING.value}（{RATING.count}件）・{RATING.badges[0]}
+                平均 {RATING.value}・{RATING.badges[0]}
               </p>
               <h1 className="mt-5 font-display text-4xl leading-tight font-semibold tracking-wide sm:text-5xl">{SITE.name}</h1>
               <p className="mt-4 font-display text-2xl leading-snug font-semibold text-moss-dark sm:text-3xl">
@@ -84,23 +95,16 @@ export default function HomePage() {
             <dl className="grid grid-cols-2 gap-3">
               {keyFacts.map((f) => (
                 <div key={f.k} className="rounded-2xl border border-line bg-white/80 p-5 shadow-sm">
-                  <dt className="text-xs font-bold tracking-wider text-wood">{f.k}</dt>
-                  <dd className="mt-2 font-display text-base leading-snug font-semibold sm:text-xl">{f.v}</dd>
+                  <dt className="flex items-center gap-2 text-xs font-bold tracking-wider text-wood">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5 fill-moss">
+                      <path d={FACT_ICONS[f.icon]} />
+                    </svg>
+                    {f.k}
+                  </dt>
+                  <dd className="mt-2 font-display text-base leading-snug font-semibold break-keep sm:text-xl">{f.v}</dd>
                 </div>
               ))}
             </dl>
-          </div>
-        </Container>
-      </section>
-
-      {/* AIO向けサマリー */}
-      <section aria-labelledby="about-title" className="bg-cream">
-        <Container className="py-10">
-          <div className="rounded-2xl border-l-4 border-moss bg-white p-6 shadow-sm sm:p-8">
-            <h2 id="about-title" className="text-sm font-bold tracking-wider text-moss">
-              NEST301 北浜とは
-            </h2>
-            <p className="mt-3 text-[1.02rem] leading-relaxed font-medium">{SITE.summary}</p>
           </div>
         </Container>
       </section>
@@ -344,9 +348,15 @@ export default function HomePage() {
       <Section
         id="reviews"
         eyebrow="Reviews"
-        title="利用者の声"
-        lead={`平均総合評価は${RATING.value}（${RATING.count}件・${RATING.source}実績）です。チェックイン・スタッフ対応・清潔感・掲載情報の正確さはいずれも4.9と評価されています。`}
+        title="お客様の声"
+        lead="お客様の声は私たちの宝物。"
       >
+        <div className="mb-8 max-w-3xl space-y-3 text-[0.98rem] leading-relaxed">
+          <p className="font-medium">約400件の評価と200件以上のレビューメッセージをいただいております（2026年12月時点）。</p>
+          <p className="text-ink-soft">
+            2021年春のオープン以来、たくさんのお客様からレビューが寄せられ、本当にありがたいことに5点満点中で平均4.9点の高評価をいただいております。このページでは、NEST301のご利用を検討されている方に参考にしていただけるよう、頂戴したすべてのレビュー文を掲載しております（もちろん、せっかくお時間をかけていただいた文章ですので、編集はいっさい行っておりません）。うれしいお言葉もイマイチな点へのご指摘も、すべてありがたいご意見として受け止め運営改善に取り組んで参りました。今後も皆さまからのご意見を元に、より使いやすく居心地のいいスペースを目指してまいります。
+          </p>
+        </div>
         <TableWrap caption="項目別の評価">
           <thead>
             <tr>

@@ -45,7 +45,7 @@ export function GET() {
     `- [トップ](${SITE_URL}/)`,
     `- [設備・備品](${SITE_URL}/equipment)`,
     `- [写真ギャラリー](${SITE_URL}/gallery)`,
-    `- [利用者レビュー](${SITE_URL}/reviews)`,
+    `- [お客様の声](${SITE_URL}/reviews)`,
     `- [クーポン](${SITE_URL}/coupon)`,
     `- [利用規約・キャンセルポリシー](${SITE_URL}/terms)`,
     "",
