@@ -23,6 +23,12 @@ export function SiteFooter() {
               <Link href="/" className="hover:text-white">トップ</Link>
             </li>
             <li>
+              <Link href="/equipment" className="hover:text-white">設備・備品</Link>
+            </li>
+            <li>
+              <Link href="/gallery" className="hover:text-white">写真ギャラリー</Link>
+            </li>
+            <li>
               <Link href="/reviews" className="hover:text-white">利用者レビュー</Link>
             </li>
             <li>

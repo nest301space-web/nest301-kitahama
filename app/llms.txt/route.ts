@@ -40,6 +40,8 @@ export function GET() {
     "",
     "## ページ",
     `- [トップ](${SITE_URL}/)`,
+    `- [設備・備品](${SITE_URL}/equipment)`,
+    `- [写真ギャラリー](${SITE_URL}/gallery)`,
     `- [利用者レビュー](${SITE_URL}/reviews)`,
     `- [利用規約・キャンセルポリシー](${SITE_URL}/terms)`,
     "",

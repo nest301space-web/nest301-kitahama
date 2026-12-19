@@ -18,7 +18,8 @@ export function venueSchema() {
     alternateName: ["NEST301", SITE.nameEn],
     description: SITE.summary,
     url: `${SITE_URL}/`,
-    image: `${SITE_URL}/opengraph-image`,
+    image: [`${SITE_URL}/images/gallery/room-tables-window.jpg`, `${SITE_URL}/images/gallery/room-overview.jpg`, `${SITE_URL}/images/gallery/exterior-building.jpg`],
+    logo: `${SITE_URL}/images/logo.png`,
     address: {
       "@type": "PostalAddress",
       addressCountry: "JP",

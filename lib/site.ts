@@ -230,6 +230,8 @@ export const FAQS: Faq[] = [
 ];
 
 export const NAV = [
+  { href: "/gallery", label: "写真" },
+  { href: "/equipment", label: "設備" },
   { href: "/#uses", label: "利用用途" },
   { href: "/#spec", label: "スペック" },
   { href: "/#price", label: "料金" },

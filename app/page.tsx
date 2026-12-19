@@ -3,7 +3,8 @@ import Link from "next/link";
 import { BookingButton, Container, JsonLd, Section, Stars, TableWrap } from "@/components/ui";
 import { ReviewCard } from "@/components/ReviewCard";
 import { featuredReviews, reviews } from "@/lib/reviews";
-import { PHOTOS } from "@/lib/photos";
+import { GALLERY_PHOTOS, GALLERY_PREVIEW, HERO_SLIDES, USE_PHOTOS } from "@/lib/photos";
+import { HeroCarousel } from "@/components/HeroCarousel";
 import { faqSchema, graph, venueSchema, websiteSchema } from "@/lib/schema";
 import {
   ACCESS,
@@ -31,7 +32,6 @@ const ICONS: Record<string, string> = {
 };
 
 export default function HomePage() {
-  const [hero, ...gallery] = PHOTOS;
   const keyFacts = [
     { k: "アクセス", v: "北浜駅 徒歩5分" },
     { k: "定員・広さ", v: `${SPEC.capacityMin}〜${SPEC.capacityMax}名・${SPEC.areaLabel}` },
@@ -45,45 +45,33 @@ export default function HomePage() {
 
       {/* ヒーロー */}
       <section className="relative overflow-hidden border-b border-line bg-[radial-gradient(ellipse_at_top_right,var(--color-moss-light),transparent_55%),radial-gradient(ellipse_at_bottom_left,var(--color-wood-light),transparent_50%)]">
-        <Container className="grid items-center gap-10 py-14 sm:py-20 md:grid-cols-[1.15fr_1fr]">
-          <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-line bg-white/70 px-3 py-1 text-xs font-bold text-moss-dark">
-              <Stars value={RATING.value} />
-              平均 {RATING.value}（{RATING.count}件）・{RATING.badges[0]}
-            </p>
-            <h1 className="mt-5 font-display text-4xl leading-tight font-semibold tracking-wide sm:text-5xl">
-              {SITE.name}
-            </h1>
-            <p className="mt-4 text-lg font-medium sm:text-xl">
-              カフェ風の個室で、
-              <br className="sm:hidden" />
-              会議も撮影も。
-            </p>
-            <p className="mt-3 text-ink-soft">
-              北浜駅徒歩5分、1〜9名で貸切できるレンタルスペース。モニター4台・高速光回線・電動昇降デスクを無料でお使いいただけます。
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <BookingButton />
-              <Link
-                href="#price"
-                className="inline-flex items-center justify-center rounded-full border border-ink/20 bg-white/60 px-7 py-3.5 text-[0.95rem] font-bold transition hover:border-moss hover:text-moss"
-              >
-                料金を見る
-              </Link>
+        <Container className="pt-6 pb-14 sm:pt-10 sm:pb-20">
+          <HeroCarousel slides={HERO_SLIDES} />
+          <div className="mt-10 grid items-start gap-10 md:grid-cols-[1.15fr_1fr]">
+            <div>
+              <p className="inline-flex items-center gap-2 rounded-full border border-line bg-white/70 px-3 py-1 text-xs font-bold text-moss-dark">
+                <Stars value={RATING.value} />
+                平均 {RATING.value}（{RATING.count}件）・{RATING.badges[0]}
+              </p>
+              <h1 className="mt-5 font-display text-4xl leading-tight font-semibold tracking-wide sm:text-5xl">{SITE.name}</h1>
+              <p className="mt-4 text-lg font-medium sm:text-xl">
+                カフェ風の個室で、
+                <br className="sm:hidden" />
+                会議も撮影も。
+              </p>
+              <p className="mt-3 text-ink-soft">
+                北浜駅徒歩5分、1〜9名で貸切できるレンタルスペース。モニター4台・高速光回線・電動昇降デスクを無料でお使いいただけます。
+              </p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                <BookingButton />
+                <Link
+                  href="/gallery"
+                  className="inline-flex items-center justify-center rounded-full border border-ink/20 bg-white/60 px-7 py-3.5 text-[0.95rem] font-bold transition hover:border-moss hover:text-moss"
+                >
+                  写真をもっと見る
+                </Link>
+              </div>
             </div>
-          </div>
-
-          {hero ? (
-            <Image
-              src={hero.src}
-              alt={hero.alt}
-              width={hero.width}
-              height={hero.height}
-              priority
-              sizes="(min-width: 768px) 45vw, 100vw"
-              className="aspect-[4/3] w-full rounded-3xl object-cover shadow-lg"
-            />
-          ) : (
             <dl className="grid grid-cols-2 gap-3">
               {keyFacts.map((f) => (
                 <div key={f.k} className="rounded-2xl border border-line bg-white/80 p-5 shadow-sm">
@@ -92,7 +80,7 @@ export default function HomePage() {
                 </div>
               ))}
             </dl>
-          )}
+          </div>
         </Container>
       </section>
 
@@ -111,36 +99,47 @@ export default function HomePage() {
       {/* 利用用途 */}
       <Section id="uses" eyebrow="Use cases" title="主な利用用途" lead="少人数の会議・テレワークから、撮影・上映会まで1室でまかなえます。">
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {USES.map((u) => (
-            <li key={u.title} className="rounded-2xl border border-line bg-white p-6">
-              <svg viewBox="0 0 24 24" aria-hidden="true" className="size-7 fill-moss">
-                <path d={ICONS[u.icon]} />
-              </svg>
-              <h3 className="mt-3 font-bold">{u.title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{u.text}</p>
-            </li>
-          ))}
+          {USES.map((u) => {
+            const photo = USE_PHOTOS[u.icon];
+            return (
+              <li key={u.title} className="overflow-hidden rounded-2xl border border-line bg-white">
+                <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw" className="aspect-[3/2] w-full object-cover" />
+                <div className="p-5">
+                  <h3 className="flex items-center gap-2 font-bold">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5 fill-moss">
+                      <path d={ICONS[u.icon]} />
+                    </svg>
+                    {u.title}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{u.text}</p>
+                </div>
+              </li>
+            );
+          })}
         </ul>
       </Section>
 
-      {gallery.length > 0 && (
-        <Section id="gallery" eyebrow="Gallery" title="室内の様子" tone="cream">
-          <ul className="grid grid-cols-2 gap-3 md:grid-cols-3">
-            {gallery.map((p) => (
-              <li key={p.src}>
-                <Image src={p.src} alt={p.alt} width={p.width} height={p.height} sizes="(min-width: 768px) 33vw, 50vw" className="aspect-[4/3] w-full rounded-xl object-cover" />
-              </li>
-            ))}
-          </ul>
-        </Section>
-      )}
+      {/* ギャラリー抜粋 */}
+      <Section id="gallery" eyebrow="Gallery" title="内観・外観の写真" tone="cream" lead={`外観はレトロなビルですが、室内はリノベーション済みです。写真${GALLERY_PHOTOS.length}枚をギャラリーで公開しています。`}>
+        <ul className="grid grid-cols-2 gap-3 md:grid-cols-3">
+          {GALLERY_PREVIEW.map((p) => (
+            <li key={p.src}>
+              <Image src={p.src} alt={p.alt} width={p.width} height={p.height} sizes="(min-width: 768px) 320px, 50vw" className="aspect-[4/3] w-full rounded-xl object-cover" />
+            </li>
+          ))}
+        </ul>
+        <div className="mt-8 text-center">
+          <Link href="/gallery" className="inline-flex items-center justify-center rounded-full border border-moss px-7 py-3 font-bold text-moss transition hover:bg-moss hover:text-white">
+            写真{GALLERY_PHOTOS.length}枚をすべて見る
+          </Link>
+        </div>
+      </Section>
 
       {/* スペック */}
       <Section
         id="spec"
         eyebrow="Spec"
         title="スペース概要"
-        tone="cream"
         lead={`${SPEC.capacityLabel}・${SPEC.areaLabel}の個室を貸切で使えます。土足OK・飲食持込可・全館禁煙です。`}
       >
         <TableWrap caption="NEST301 北浜のスペース概要">
@@ -181,6 +180,7 @@ export default function HomePage() {
       {/* 設備 */}
       <Section
         id="equipment"
+        tone="cream"
         eyebrow="Equipment"
         title="無料設備・有料オプション"
         lead="モニター4台や電動昇降デスク、撮影用のビデオライト・三脚まで無料です。プロジェクターとスクリーンは有料オプションです。"
@@ -202,6 +202,12 @@ export default function HomePage() {
               </ul>
             </div>
           ))}
+        </div>
+
+        <div className="mt-6">
+          <Link href="/equipment" className="inline-flex items-center justify-center rounded-full border border-moss px-6 py-2.5 text-sm font-bold text-moss transition hover:bg-moss hover:text-white">
+            設備の写真と詳細を見る
+          </Link>
         </div>
 
         <h3 className="mt-10 font-bold">有料オプション</h3>
@@ -234,7 +240,6 @@ export default function HomePage() {
         id="price"
         eyebrow="Price"
         title="料金・割引"
-        tone="cream"
         lead={`1時間${yen(PRICING.hourly)}、1日${yen(PRICING.daily)}です。当日予約は10%、30日以上前の予約は最大20%割引になります。`}
       >
         <div className="grid gap-6 lg:grid-cols-2">
@@ -302,6 +307,7 @@ export default function HomePage() {
       {/* レビュー */}
       <Section
         id="reviews"
+        tone="cream"
         eyebrow="Reviews"
         title="利用者の声"
         lead={`平均総合評価は${RATING.value}（${RATING.count}件・${RATING.source}実績）です。チェックイン・スタッフ対応・清潔感・掲載情報の正確さはいずれも4.9と評価されています。`}
@@ -349,7 +355,6 @@ export default function HomePage() {
         id="access"
         eyebrow="Access"
         title="アクセス"
-        tone="cream"
         lead="北浜駅（大阪メトロ堺筋線）から徒歩5分、天満橋駅から徒歩6〜7分です。ライフ天神橋店の道路を挟んだ向かい、茶色いビルの3階にあります。"
       >
         <div className="grid gap-8 lg:grid-cols-2">
@@ -407,7 +412,7 @@ export default function HomePage() {
       </Section>
 
       {/* FAQ */}
-      <Section id="faq" eyebrow="FAQ" title="よくある質問" lead="ビルの外観、冬の寒さ、外の音など、ご予約前によくいただく質問にお答えします。">
+      <Section id="faq" tone="cream" eyebrow="FAQ" title="よくある質問" lead="ビルの外観、冬の寒さ、外の音など、ご予約前によくいただく質問にお答えします。">
         <div className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-white">
           {FAQS.map((f) => (
             <details key={f.q} className="faq group">
