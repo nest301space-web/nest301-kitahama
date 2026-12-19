@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f6f3ec;
+  --color-cream: #fbfaf6;
+  --color-ink: #1f2421;
+  --color-ink-soft: #4a524d;
+  --color-line: #e2dccf;
+  --color-moss: #2e5a4c;
+  --color-moss-dark: #22463a;
+  --color-moss-light: #e3ece7;
+  --color-wood: #9c6b3f;
+  --color-wood-light: #f1e6d8;
+  --color-star: #c98a1b;
+
+  --font-sans: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", "YuGothic", Meiryo, system-ui,
+    sans-serif;
+  --font-display: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "palt";
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* 表（スペック・料金・アクセス）共通 */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+.data-table th,
+.data-table td {
+  border-bottom: 1px solid var(--color-line);
+  padding: 0.85rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+.data-table thead th {
+  background: var(--color-moss-light);
+  color: var(--color-moss-dark);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+}
+.data-table tbody th {
+  width: 9rem;
+  color: var(--color-ink-soft);
+  font-weight: 600;
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .data-table tbody th {
+    width: 6.5rem;
+    white-space: normal;
+  }
+}
+
+/* FAQ アコーディオン */
+details.faq > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details.faq > summary::-webkit-details-marker {
+  display: none;
+}
+details.faq[open] .faq-icon {
+  transform: rotate(45deg);
+}

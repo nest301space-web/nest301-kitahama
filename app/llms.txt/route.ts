@@ -1,0 +1,48 @@
+import { ACCESS, ADDRESS, BOOKING_URL, EQUIPMENT_FREE, FAQS, NETWORK, OPTIONS_PAID, PRICING, RATING, RULES, SITE, SITE_URL, SPEC, USES, yen } from "@/lib/site";
+
+/** AIアシスタント向けの要約（/llms.txt）。マスターデータから自動生成 */
+export function GET() {
+  const lines = [
+    `# ${SITE.name}`,
+    "",
+    `> ${SITE.summary}`,
+    "",
+    "## 基本情報",
+    `- 住所: ${ADDRESS.full} ${ADDRESS.floor}（${ADDRESS.landmark}）`,
+    `- 定員・広さ: ${SPEC.capacityLabel}・${SPEC.areaLabel}（${SPEC.type}）`,
+    `- 評価: 平均総合評価 ${RATING.value} / ${RATING.best}（${RATING.count}件・${RATING.source}実績）、${RATING.badges.join("、")}`,
+    `- 項目別評価: ${RATING.breakdown.map((b) => `${b.label} ${b.value}`).join("、")}`,
+    `- 予約: ${BOOKING_URL}`,
+    "",
+    "## アクセス（駅からの徒歩分数）",
+    ...ACCESS.map((a) => `- ${a.station}（${a.line}）: 徒歩${a.minutes}分`),
+    `- 目印: Googleマップで「NEST301」または「ライフ天神橋店」と検索。${ADDRESS.buildingHint}`,
+    "",
+    "## 料金",
+    `- 1時間 ${yen(PRICING.hourly)} / 1日 ${yen(PRICING.daily)}（最低${PRICING.minHours}時間〜、${PRICING.bookAheadMonths}ヶ月先まで予約可）`,
+    ...PRICING.discounts.map((d) => `- ${d.label}: ${d.condition} ${d.rate}%割引`),
+    `- キャンセル料: ${PRICING.cancellation.map((c) => `${c.timing} ${c.fee}%`).join(" / ")}`,
+    "",
+    "## 主な利用用途",
+    ...USES.map((u) => `- ${u.title}`),
+    "",
+    "## 設備",
+    ...EQUIPMENT_FREE.map((g) => `- 無料（${g.group}）: ${g.items.join("、")}`),
+    ...OPTIONS_PAID.map((o) => `- 有料: ${o.name}（${o.detail}）${yen(o.price)}/${o.unit}`),
+    ...NETWORK.rows.map((n) => `- ${n.type}: ${n.speed}（${n.note}）`),
+    "",
+    "## 利用ルール",
+    ...RULES.prohibited.map((r) => `- 禁止: ${r}`),
+    ...RULES.notes.map((r) => `- ${r}`),
+    "",
+    "## よくある質問",
+    ...FAQS.flatMap((f) => [`- Q: ${f.q}`, `  A: ${f.a}`]),
+    "",
+    "## ページ",
+    `- [トップ](${SITE_URL}/)`,
+    `- [利用者レビュー](${SITE_URL}/reviews)`,
+    `- [利用規約・キャンセルポリシー](${SITE_URL}/terms)`,
+    "",
+  ];
+  return new Response(lines.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+}
