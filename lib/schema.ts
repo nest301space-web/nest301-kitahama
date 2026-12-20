@@ -1,4 +1,4 @@
-import { CONTACT, INSTABASE_URL, ACCESS, ADDRESS, BOOKING_URL, EQUIPMENT_FREE, FAQS, NETWORK, OPTIONS_PAID, PRICING, RATING, SITE, SITE_URL, SPEC } from "@/lib/site";
+import { CONTACT, HOURS, INSTABASE_URL, ACCESS, ADDRESS, BOOKING_URL, EQUIPMENT_FREE, FAQS, NETWORK, OPTIONS_PAID, PRICING, RATING, SITE, SITE_URL, SPEC } from "@/lib/site";
 
 const VENUE_ID = `${SITE_URL}/#venue`;
 
@@ -34,6 +34,12 @@ export function venueSchema() {
     maximumAttendeeCapacity: SPEC.capacityMax,
     floorSize: { "@type": "QuantitativeValue", value: SPEC.area, unitCode: "MTK", unitText: "㎡" },
     smokingAllowed: false,
+    openingHoursSpecification: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+      opens: HOURS.open,
+      closes: "23:59",
+    },
     priceRange: `¥${PRICING.hourly.toLocaleString("ja-JP")}〜/時間`,
     currenciesAccepted: "JPY",
     aggregateRating: {
@@ -77,7 +83,7 @@ export function venueSchema() {
         description: o.detail,
         priceCurrency: "JPY",
         price: o.price,
-        priceSpecification: { "@type": "UnitPriceSpecification", price: o.price, priceCurrency: "JPY", valueAddedTaxIncluded: true, unitCode: "HUR" },
+        priceSpecification: { "@type": "UnitPriceSpecification", price: o.price, priceCurrency: "JPY", valueAddedTaxIncluded: true, unitText: `1${o.unit}あたり` },
       })),
     ],
     potentialAction: {

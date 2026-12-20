@@ -40,3 +40,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 !.env.example
+
+# 画像最適化の生成物（ビルド時に自動生成）
+/public/_img
+/out
+.wrangler

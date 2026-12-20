@@ -5,7 +5,7 @@
  */
 
 /** 公開URL（Vercelの環境変数 NEXT_PUBLIC_SITE_URL で上書き。末尾スラッシュなし） */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://nest301-kitahama.vercel.app").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://nest301.com").replace(/\/$/, "");
 
 /** 予約ページ（自社予約サイト upnow。最安価格・クーポン利用可） */
 export const BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL ?? "https://upnow.jp/nest301/kitahama/book";
@@ -95,6 +95,7 @@ export const SPEC = {
     { label: "喫煙", value: "全館完全禁煙（敷地内・1階エントランス周辺含む）" },
     { label: "飲食", value: "持込可（飲酒・火器の使用・調理は厳禁。強い匂いの残るものはお控えください）" },
     { label: "インターネット", value: "Wi-Fi 実測約150Mbps／有線LAN 実測約300〜900Mbps" },
+    { label: "利用可能時間", value: "8:00〜24:00" },
     { label: "入室方法", value: "現地キーボックス（詳細は予約確定後にご案内）" },
     { label: "請求書", value: "インボイス対応" },
   ],
@@ -130,6 +131,13 @@ export const COUPON = {
   howTo: "当スペースの予約サイト【upnow】で予約内容を選択後、「お客様情報入力」画面でクーポンコードを入力してください。",
   notes: ["【upnow】以外の予約サイト（インスタベース、スペースマーケットなど）では使えません。"],
 } as const;
+
+/** 料金の出典の注記（料金表の冒頭に表示） */
+/** 営業時間（利用可能時間） */
+export const HOURS = { open: "08:00", close: "24:00", label: "8:00〜24:00" } as const;
+
+export const PRICING_SOURCE_NOTE =
+  "掲載している料金・割引は、自社予約サイト「upnow」でご予約いただく場合の価格（税込）・条件です。ほかの予約サイトでは、料金・割引条件が異なる場合があります。";
 
 export const PRICING = {
   /** upnow 基本プラン（平日・土日祝）税込 */
@@ -278,8 +286,8 @@ export const EQUIPMENT_FREE: { group: string; items: string[] }[] = [
 ];
 
 export const OPTIONS_PAID = [
-  { name: "プロジェクター", detail: "エプソン EH-TW5200（フルHD）", price: 990, unit: "時間" },
-  { name: "プロジェクター用スクリーン", detail: "80インチ（4:3）", price: 330, unit: "時間" },
+  { name: "プロジェクター", detail: "エプソン EH-TW5200（フルHD）", price: 990, unit: "回" },
+  { name: "プロジェクター用スクリーン", detail: "80インチ（4:3）", price: 330, unit: "回" },
 ] as const;
 
 export const NETWORK = {
@@ -321,6 +329,10 @@ export const FAQS: Faq[] = [
   {
     q: "インターネットの速度はどのくらいですか？",
     a: "光回線（OCNフレッツ光コラボ）です。Wi-Fiは実測約150Mbpsで同時10台程度まで快適、有線LANは実測約300〜900Mbpsです。オンライン配信や大容量の送受信には有線LANをおすすめします。",
+  },
+  {
+    q: "何時から何時まで利用できますか？",
+    a: "8:00〜24:00の間でご利用いただけます。準備・片付けを含めて予約時間内にお願いしています。",
   },
   {
     q: "何人まで利用できますか？",

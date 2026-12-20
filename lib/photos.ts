@@ -470,13 +470,13 @@ export const EQUIPMENT_SHOWCASE: {
   },
   {
     name: "プロジェクター",
-    note: "エプソン EH-TW5200（フルHD）。990円/時間の有料オプションです。",
+    note: "エプソン EH-TW5200（フルHD）。990円/回の有料オプションです。",
     paid: true,
     photo: bySrc("screen-projector-table"),
   },
   {
     name: "プロジェクター用スクリーン",
-    note: "80インチ（4:3）。330円/時間の有料オプションです。",
+    note: "80インチ（4:3）。330円/回の有料オプションです。",
     paid: true,
     photo: bySrc("screen-80inch"),
   },

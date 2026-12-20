@@ -1,0 +1,11 @@
+{
+  // Cloudflare Workers（静的アセットのみ）の設定。npm run build で out/ を作ってから wrangler deploy する
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nest301-kitahama",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

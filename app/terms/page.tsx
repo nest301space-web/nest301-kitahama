@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Container, JsonLd, TableWrap } from "@/components/ui";
 import { CancelPolicyChart } from "@/components/CancelPolicyChart";
 import { breadcrumbSchema, graph } from "@/lib/schema";
-import { OPTIONS_PAID, PRICING, RULES, SITE, yen } from "@/lib/site";
+import { OPTIONS_PAID, PRICING, PRICING_SOURCE_NOTE, RULES, SITE, yen } from "@/lib/site";
 
 const title = "利用規約・キャンセルポリシー";
 const description = `${SITE.name}の利用規約（禁止事項・注意事項・免責事項）とキャンセルポリシー。キャンセル料は15日前まで無料、15日前を過ぎると10%、8日前を過ぎると25%、3日前を過ぎると50%、2日前を過ぎると75%、1日前を過ぎると100%です（upnowからご予約の場合）。`;
@@ -70,6 +70,7 @@ export default function TermsPage() {
         </ul>
 
         <H2 id="fees">4. 料金・割引</H2>
+        <p className="mt-4 text-sm text-ink-soft">{PRICING_SOURCE_NOTE}</p>
         <p className="mt-4 font-medium">
           基本料金は1時間{yen(PRICING.hourly)}、1日貸切{yen(PRICING.daily)}〜です（最低{PRICING.minHours}時間〜、{PRICING.bookAheadMonths}ヶ月先まで予約可）。
         </p>

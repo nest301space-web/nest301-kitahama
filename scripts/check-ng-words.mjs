@@ -18,11 +18,16 @@ const reviewTexts = JSON.parse(readFileSync(join(root, "data/reviews.json"), "ut
   .map(norm);
 
 const hits = [];
+const mojibake = [];
 function scan(p) {
   if (!existsSync(p)) return;
   if (statSync(p).isDirectory()) return readdirSync(p).forEach((f) => scan(join(p, f)));
   if (!exts.some((e) => p.endsWith(e))) return;
-  const text = norm(readFileSync(p, "utf8"));
+  if (/\.(png|jpe?g|ico|webp|gif|avif)\.(body|meta)$/.test(p)) return; // 画像の中身は対象外
+  const raw = readFileSync(p, "utf8");
+  // 文字化け（U+FFFD）の検査：サイト全体・レビューを含めてゼロであること
+  if (raw.includes("\uFFFD")) mojibake.push(p.replace(root + "/", ""));
+  const text = norm(raw);
   for (const w of NG) {
     let i = text.indexOf(w);
     while (i !== -1) {
@@ -37,6 +42,12 @@ function scan(p) {
   }
 }
 scan(join(root, ".next/server/app"));
+
+if (mojibake.length) {
+  console.error("✖ 文字化け（U+FFFD）が見つかりました:\n" + mojibake.map((h) => "  - " + h).join("\n"));
+  process.exit(1);
+}
+console.log("✔ 文字化けチェック（U+FFFD）: 問題なし");
 
 if (hits.length) {
   console.error("✖ サイト側の文章にNG表現が見つかりました:\n" + hits.map((h) => "  - " + h).join("\n"));

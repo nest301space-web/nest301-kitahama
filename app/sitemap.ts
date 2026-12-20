@@ -1,4 +1,6 @@
 import type { MetadataRoute } from "next";
+
+export const dynamic = "force-static";
 import { SITE_URL } from "@/lib/site";
 
 /** 内容を更新したらこの日付も更新する（ビルドごとに変わらないよう固定値） */

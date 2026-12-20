@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { BookingButton, Container, JsonLd, Section, Stars, TableWrap } from "@/components/ui";
 import { ReviewCard } from "@/components/ReviewCard";
-import { featuredReviews, reviews } from "@/lib/reviews";
+import { featuredReviews } from "@/lib/reviews";
 import { GALLERY_PHOTOS, GALLERY_PREVIEW, HERO_SLIDES } from "@/lib/photos";
 import { HeroCarousel } from "@/components/HeroCarousel";
 import { CancelPolicyChart } from "@/components/CancelPolicyChart";
@@ -24,6 +24,7 @@ import {
   USES,
   COPY,
   COUPON,
+  PRICING_SOURCE_NOTE,
   yen,
 } from "@/lib/site";
 
@@ -291,6 +292,9 @@ export default function HomePage() {
         title="料金・割引"
         lead={`1時間${yen(PRICING.hourly)}（税込）から、1日貸切は${yen(PRICING.daily)}〜です。当日予約は10%、30日以上前の予約は最大20%割引になります。`}
       >
+        <p className="-mt-4 mb-6 rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink-soft">
+          {PRICING_SOURCE_NOTE}
+        </p>
         <div className="grid gap-6 lg:grid-cols-2">
           <div>
             <h3 className="font-bold">基本料金</h3>
@@ -364,7 +368,7 @@ export default function HomePage() {
         lead="お客様の声は私たちの宝物。"
       >
         <div className="mb-8 max-w-3xl space-y-3 text-[0.98rem] leading-relaxed">
-          <p className="font-medium">約400件の評価と200件以上のレビューメッセージをいただいております（2026年12月時点）。</p>
+          <p className="font-medium">約400件の評価と、200件以上のレビューメッセージをいただいております（2026年12月時点）。</p>
           <p className="text-ink-soft">
             2021年春のオープン以来、たくさんのお客様からレビューが寄せられ、本当にありがたいことに5点満点中で平均4.9点の高評価をいただいております。このページでは、NEST301のご利用を検討されている方に参考にしていただけるよう、頂戴したすべてのレビュー文を掲載しております（もちろん、せっかくお時間をかけていただいた文章ですので、編集はいっさい行っておりません）。うれしいお言葉もイマイチな点へのご指摘も、すべてありがたいご意見として受け止め運営改善に取り組んで参りました。今後も皆さまからのご意見を元に、より使いやすく居心地のいいスペースを目指してまいります。
           </p>
@@ -402,7 +406,7 @@ export default function HomePage() {
             href="/reviews"
             className="inline-flex items-center justify-center rounded-full border border-moss px-7 py-3 font-bold text-moss transition hover:bg-moss hover:text-white"
           >
-            レビュー{reviews.length}件を用途別に見る
+            すべてのレビューを見る
           </Link>
         </div>
       </Section>
