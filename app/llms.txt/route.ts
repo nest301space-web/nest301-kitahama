@@ -44,7 +44,7 @@ export function GET() {
     ...RULES.notes.map((r) => `- ${r}`),
     "",
     "## よくある質問",
-    ...FAQS.flatMap((f) => [`- Q: ${f.q}`, `  A: ${f.a}`]),
+    ...FAQS.flatMap((f) => [`- Q: ${f.q}`, `  A: ${f.a.replace(/\n/g, " ")}`]),
     "",
     "## ページ",
     `- [トップ](${SITE_URL}/)`,

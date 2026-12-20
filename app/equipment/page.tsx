@@ -7,7 +7,7 @@ import { breadcrumbSchema, graph } from "@/lib/schema";
 import { EQUIPMENT_DETAIL, EQUIPMENT_EXTRA, NETWORK, OPTIONS_PAID, SITE, SITE_URL, yen } from "@/lib/site";
 
 const title = "設備・備品（モニター4台・電動昇降デスク・撮影機材）";
-const description = `${SITE.name}の設備・備品一覧。モニター4台（43インチほか）、電動昇降デスク、ホワイトボード、リングライト・ミニ三脚などを無料で利用可能。Wi-Fi実測約150Mbps、有線LAN実測約300〜900Mbps。プロジェクターとスクリーンは有料オプション。`;
+const description = `${SITE.name}の設備・備品一覧。モニター4台（43インチほか）、電動昇降デスク、ホワイトボード、リングライト・ミニ三脚などを無料で利用可能。Wi-Fi実測約150Mbps、有線LAN約300Mbps〜1.1Gbps。プロジェクターとスクリーンは有料オプション。`;
 
 export const metadata: Metadata = {
   title,

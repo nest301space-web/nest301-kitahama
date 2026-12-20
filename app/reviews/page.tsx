@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BookingButton, Container, JsonLd } from "@/components/ui";
 import { ReviewsBrowser } from "./ReviewsBrowser";
+import { UsageDonut } from "@/components/UsageDonut";
 import { CATEGORIES, reviews } from "@/lib/reviews";
 import { breadcrumbSchema, graph } from "@/lib/schema";
 import { RATING, SITE } from "@/lib/site";
@@ -36,24 +37,8 @@ export default function ReviewsPage() {
           </p>
         </div>
 
-        <div className="mt-6 overflow-x-auto rounded-2xl border border-line bg-white">
-          <table className="data-table">
-            <caption className="sr-only">用途別のレビュー件数</caption>
-            <thead>
-              <tr>
-                <th scope="col">用途</th>
-                <th scope="col">件数</th>
-              </tr>
-            </thead>
-            <tbody>
-              {counts.map((c) => (
-                <tr key={c.key}>
-                  <th scope="row" className="!w-auto">{c.label}</th>
-                  <td>{c.n}件</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+        <div className="mt-6">
+          <UsageDonut title="用途別のレビュー件数" data={counts.map((c) => ({ key: c.key, label: c.label, value: c.n }))} />
         </div>
 
         <div className="mt-10">

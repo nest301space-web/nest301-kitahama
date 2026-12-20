@@ -525,7 +525,7 @@ export default function HomePage() {
                   +
                 </span>
               </summary>
-              <p className="px-5 pb-5 text-[0.95rem] text-ink-soft sm:px-6">
+              <p className="px-5 pb-5 text-[0.95rem] whitespace-pre-line text-ink-soft sm:px-6">
                 <span className="mr-2 font-bold text-wood">A.</span>
                 {f.a}
               </p>
