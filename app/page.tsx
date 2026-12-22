@@ -466,7 +466,7 @@ export default function HomePage() {
           </div>
           <iframe
             title="NEST301 北浜の地図"
-            src={`https://www.google.com/maps?q=${ADDRESS.geo.lat},${ADDRESS.geo.lng}&z=17&output=embed`}
+            src={`https://www.google.com/maps?q=${encodeURIComponent(ADDRESS.mapQuery)}&z=17&output=embed`}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             className="aspect-[4/3] w-full rounded-2xl border border-line bg-white"

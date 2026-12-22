@@ -35,8 +35,9 @@ export const ADDRESS = {
   /** 旧公式サイトの地図埋め込みの座標 */
   geo: { lat: 34.689055, lng: 135.511449 },
   landmark: "ライフ天神橋店の道路を挟んだ向かい・茶色いビルの3階（松屋町筋沿い）",
-  mapQuery: "NEST301",
-  mapUrl: "https://www.google.com/maps/search/?api=1&query=NEST301",
+  /** Googleマップに登録済みの店舗名（地図埋め込み・リンクはこの名前で検索して店舗情報を表示する） */
+  mapQuery: "NEST301 北浜（レンタルスペース・サテライトオフィス）",
+  mapUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("NEST301 北浜（レンタルスペース・サテライトオフィス）"),
   buildingHint: "1階にハンバーガー店・うどん屋、2階にカレー店があります。",
 } as const;
 
