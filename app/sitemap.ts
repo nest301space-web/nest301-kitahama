@@ -4,7 +4,7 @@ export const dynamic = "force-static";
 import { SITE_URL } from "@/lib/site";
 
 /** 内容を更新したらこの日付も更新する（ビルドごとに変わらないよう固定値） */
-const LAST_MODIFIED = "2026-12-20";
+const LAST_MODIFIED = "2027-01-01";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

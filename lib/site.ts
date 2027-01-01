@@ -124,10 +124,10 @@ export const COPY = {
 export const UPNOW_URL = BOOKING_URL;
 
 export const COUPON = {
-  code: "nest1231",
+  code: "nest0331",
   rate: 10,
-  validUntil: "2026-12-31",
-  validUntilLabel: "2026年12月31日",
+  validUntil: "2027-03-31",
+  validUntilLabel: "2027年3月31日",
   conditions: ["直前割・早割との併用可", "税抜2,000円以上のご予約で使えます", "期間中1回のみ使えます"],
   howTo: "当スペースの予約サイト【upnow】で予約内容を選択後、「お客様情報入力」画面でクーポンコードを入力してください。",
   notes: ["【upnow】以外の予約サイト（インスタベース、スペースマーケットなど）では使えません。"],
