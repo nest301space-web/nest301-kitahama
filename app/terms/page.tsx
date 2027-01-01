@@ -72,7 +72,7 @@ export default function TermsPage() {
         <H2 id="fees">4. 料金・割引</H2>
         <p className="mt-4 text-sm text-ink-soft">{PRICING_SOURCE_NOTE}</p>
         <p className="mt-4 font-medium">
-          基本料金は1時間{yen(PRICING.hourly)}、1日貸切{yen(PRICING.daily)}〜です（最低{PRICING.minHours}時間〜、{PRICING.bookAheadMonths}ヶ月先まで予約可）。
+          基本料金は1時間{yen(PRICING.hourly)}{PRICING.daily !== null ? `、1日貸切${yen(PRICING.daily)}〜` : ""}です（最低{PRICING.minHours}時間〜、{PRICING.bookAheadMonths}ヶ月先まで予約可）。
         </p>
         <div className="mt-4">
           <TableWrap caption="割引">

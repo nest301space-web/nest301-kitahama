@@ -143,8 +143,8 @@ export const PRICING_SOURCE_NOTE =
 export const PRICING = {
   /** upnow 基本プラン（平日・土日祝）税込 */
   hourly: 1232,
-  /** upnow 1日貸切サテライトオフィスプラン（税込・〜） */
-  daily: 14080,
+  /** upnow 1日貸切サテライトオフィスプラン（税込・〜）。一時非公開中は null（再開時は 14080 に戻す） */
+  daily: null as number | null,
   dailyFrom: true,
   source: "upnow",
   minHours: 1,

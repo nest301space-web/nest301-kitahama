@@ -290,7 +290,7 @@ export default function HomePage() {
         tone="cream"
         eyebrow="Price"
         title="料金・割引"
-        lead={`1時間${yen(PRICING.hourly)}（税込）から、1日貸切は${yen(PRICING.daily)}〜です。当日予約は10%、30日以上前の予約は最大20%割引になります。`}
+        lead={`1時間${yen(PRICING.hourly)}（税込）から${PRICING.daily !== null ? `、1日貸切は${yen(PRICING.daily)}〜` : ""}です。当日予約は10%、30日以上前の予約は最大20%割引になります。`}
       >
         <p className="-mt-4 mb-6 rounded-xl border border-line bg-white px-4 py-3 text-sm text-ink-soft">
           {PRICING_SOURCE_NOTE}
@@ -305,10 +305,12 @@ export default function HomePage() {
                     <th scope="row">1時間</th>
                     <td className="text-lg font-bold">{yen(PRICING.hourly)}</td>
                   </tr>
-                  <tr>
-                    <th scope="row">1日貸切</th>
-                    <td className="text-lg font-bold">{yen(PRICING.daily)}〜</td>
-                  </tr>
+                  {PRICING.daily !== null && (
+                    <tr>
+                      <th scope="row">1日貸切</th>
+                      <td className="text-lg font-bold">{yen(PRICING.daily)}〜</td>
+                    </tr>
+                  )}
                   <tr>
                     <th scope="row">最低利用時間</th>
                     <td>{PRICING.minHours}時間〜</td>

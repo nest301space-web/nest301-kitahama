@@ -24,7 +24,9 @@ export function GET() {
     "",
     "## 料金",
     `- ${PRICING_SOURCE_NOTE}`,
-    `- 1時間 ${yen(PRICING.hourly)}（税込・upnow） / 1日貸切 ${yen(PRICING.daily)}〜（最低${PRICING.minHours}時間〜、${PRICING.bookAheadMonths}ヶ月先まで予約可）`,
+    PRICING.daily !== null
+      ? `- 1時間 ${yen(PRICING.hourly)}（税込・upnow） / 1日貸切 ${yen(PRICING.daily)}〜（最低${PRICING.minHours}時間〜、${PRICING.bookAheadMonths}ヶ月先まで予約可）`
+      : `- 1時間 ${yen(PRICING.hourly)}（税込・upnow、最低${PRICING.minHours}時間〜、${PRICING.bookAheadMonths}ヶ月先まで予約可）`,
     ...PRICING.discounts.map((d) => `- ${d.label}: ${d.condition} ${d.rate}%割引`),
     `- キャンセル料（upnowからご予約の場合、基準は${PRICING.cancellationBase}）: ${PRICING.cancellation.map((c) => `${c.timing} ${c.fee}%`).join(" / ")}`,
     "",

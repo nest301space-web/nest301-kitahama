@@ -68,15 +68,27 @@ export function venueSchema() {
         priceSpecification: { "@type": "UnitPriceSpecification", price: PRICING.hourly, priceCurrency: "JPY", valueAddedTaxIncluded: true, unitCode: "HUR", referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "HUR" } },
         url: BOOKING_URL,
       },
-      {
-        "@type": "Offer",
-        name: "1日貸切サテライトオフィスプラン",
-        description: "1日あたり14,080円（税込）〜",
-        priceCurrency: "JPY",
-        price: PRICING.daily,
-        priceSpecification: { "@type": "UnitPriceSpecification", minPrice: PRICING.daily, price: PRICING.daily, priceCurrency: "JPY", valueAddedTaxIncluded: true, unitCode: "DAY", referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "DAY" } },
-        url: BOOKING_URL,
-      },
+      ...(PRICING.daily !== null
+        ? [
+            {
+              "@type": "Offer",
+              name: "1日貸切サテライトオフィスプラン",
+              description: `1日あたり${PRICING.daily.toLocaleString("ja-JP")}円（税込）〜`,
+              priceCurrency: "JPY",
+              price: PRICING.daily,
+              priceSpecification: {
+                "@type": "UnitPriceSpecification",
+                minPrice: PRICING.daily,
+                price: PRICING.daily,
+                priceCurrency: "JPY",
+                valueAddedTaxIncluded: true,
+                unitCode: "DAY",
+                referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "DAY" },
+              },
+              url: BOOKING_URL,
+            },
+          ]
+        : []),
       ...OPTIONS_PAID.map((o) => ({
         "@type": "Offer",
         name: `${o.name}（有料オプション）`,
